@@ -30,14 +30,28 @@ jobs:
       - name: Install deps
         run: |
           sudo apt-get update
-          sudo apt-get install -y espeak-ng jq curl ffmpeg fonts-dejavu-core
+          sudo apt-get install -y gcc espeak-ng jq curl ffmpeg fonts-dejavu-core
           pip install -q edge-tts google-api-python-client google-auth-oauthlib google-auth
-          ffmpeg -encoders | grep -q libx264 || { echo "FATAL: libx264 tidak ada"; exit 1; }
+          ffmpeg -encoders | grep -q libx264 || exit 1
+      - name: Build CAX SSG
+        run: |
+          mkdir -p site
+          gcc -O2 -std=c11 -o cax-chat-index src/chat/chat_json.c src/chat/chat_main.c
+          ./cax-chat-index content/themes site/themes-index.json
       - name: Lock - Validate Themes Index
         run: |
           python3 << 'PY'
           import json, sys
-          data = json.load(open('themes-index.json'))
+          import os, glob
+          candidates = ['themes-index.json', 'index-template.json', 'site/themes-index.json', 'site/index-template.json']
+          found = next((c for c in candidates if os.path.exists(c)), None)
+          if not found:
+              hits = glob.glob('**/themes-index.json', recursive=True) + glob.glob('**/index-template.json', recursive=True)
+              found = hits[0] if hits else None
+          if not found:
+              sys.exit(1)
+          open('themes-file.txt', 'w').write(found)
+          data = json.load(open(found))
           assert isinstance(data, list), "themes-index.json harus JSON array"
           ALLOWED = {"title","slug","url","image","demo","description","price","is_free","is_premium","tags"}
           for i, o in enumerate(data):
@@ -59,7 +73,16 @@ jobs:
           touch used-slugs.txt used-titles.txt used-hooks.txt used-scripts-hash.txt ledger.jsonl
           python3 << 'PY'
           import json, re
-          data = json.load(open('themes-index.json'))
+          import os, glob
+          candidates = ['themes-index.json', 'index-template.json', 'site/themes-index.json', 'site/index-template.json']
+          found = next((c for c in candidates if os.path.exists(c)), None)
+          if not found:
+              hits = glob.glob('**/themes-index.json', recursive=True) + glob.glob('**/index-template.json', recursive=True)
+              found = hits[0] if hits else None
+          if not found:
+              sys.exit(1)
+          open('themes-file.txt', 'w').write(found)
+          data = json.load(open(found))
           used_slugs = set(l.strip() for l in open('used-slugs.txt') if l.strip())
           used_titles = set(l.strip().lower() for l in open('used-titles.txt') if l.strip())
           used_hooks = set(l.strip().lower() for l in open('used-hooks.txt') if l.strip())
@@ -218,6 +241,18 @@ jobs:
           if [ "$SIZE" -lt 500000 ] || [ "$SIZE" -gt 8388608 ]; then echo "QC FAIL size"; exit 1; fi
           ffmpeg -i "$VF" -af silencedetect=noise=-35dB:d=5 -f null - 2> silence.log; if grep -q "silence_start: 0" silence.log && ! grep -q "silence_end" silence.log; then echo "QC FAIL silent"; exit 1; fi
           echo "QC PASS"
+      - name: Upload GitHub
+        run: |
+          set -e
+          if [ -f skip.txt ]; then exit 0; fi
+          VF=$(cat video-file.txt)
+          mkdir -p videos
+          cp "$VF" "videos/$VF"
+          git config user.name "video-agent"
+          git config user.email "video-agent@local"
+          git add "videos/$VF" || true
+          git commit -m "video-agent: add $VF" || true
+          for i in 1 2 3; do git pull --rebase --autostash || true; if git push; then break; else sleep 5; fi; done
       - name: Upload + Ledger
         if: ${{ inputs.dry_run != 'true' }}
         env:
