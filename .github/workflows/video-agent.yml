@@ -37,7 +37,7 @@ jobs:
         run: |
           python3 << 'PY'
           import json, sys
-          data = json.load(open('site/themes-index.json'))
+          data = json.load(open('themes-index.json'))
           assert isinstance(data, list), "themes-index.json harus JSON array"
           ALLOWED = {"title","slug","url","image","demo","description","price","is_free","is_premium","tags"}
           for i, o in enumerate(data):
@@ -59,7 +59,7 @@ jobs:
           touch used-slugs.txt used-titles.txt used-hooks.txt used-scripts-hash.txt ledger.jsonl
           python3 << 'PY'
           import json, re
-          data = json.load(open('site/themes-index.json'))
+          data = json.load(open('themes-index.json'))
           used_slugs = set(l.strip() for l in open('used-slugs.txt') if l.strip())
           used_titles = set(l.strip().lower() for l in open('used-titles.txt') if l.strip())
           used_hooks = set(l.strip().lower() for l in open('used-hooks.txt') if l.strip())
