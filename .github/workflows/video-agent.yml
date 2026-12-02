@@ -1,4 +1,3 @@
-# used = slug, bukan nomor baris | demo YouTube TIDAK BOLEH di-screenshot
 name: video-agent
 on:
   schedule:
