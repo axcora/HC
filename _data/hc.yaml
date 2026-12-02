@@ -42,6 +42,12 @@ navbar:
       url: "/services/"
       no: "Skill"
 
+hunter: 
+  button_h: Theme Hunter — Find My Theme →
+  url_h: /themes-hunter/
+  button_t: Browse All Themes →
+  url_t: /premium/
+
 hero: 
   title: "Premium"
   title2: "Themes"

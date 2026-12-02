@@ -47,7 +47,6 @@ tags:
   - go
   - golangthemes
   - gothemes
-  - freethemes
   - premiumthemes
 date: 2026-11-11
 ---

@@ -12,6 +12,10 @@ layout: base.cax
     {{ hero.title }}<br>
     <em>{{ pagination.total_items }} {{ hero.desc }}</em>
   </h1>
+  <div class="mt-20" style="display:flex;gap:10px;flex-wrap:wrap">
+  <a href="{{ hc.hunter.url_h }}" class="btn btn-accent">🎯 {{ hc.hunter.button_h }}</a>
+  <a href="{{ hc.hunter.url_t }}" class="btn btn-paper">{{ hc.hunter.button_t }}</a>
+</div>
   <input id="q" class="input" placeholder="FILTER: ASTRO, SVELTEKIT, BLUDIT..." aria-label="Filter templates by stack or name">
 </div>
 

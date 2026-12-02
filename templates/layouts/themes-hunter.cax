@@ -1,0 +1,295 @@
+---
+layout: base.cax
+---
+<style>
+.hunter-wrap{max-width:var(--max);margin:0 auto;padding:28px 20px 44px;border-bottom:var(--b)}
+.hunter-head{border-top:var(--b);padding-top:20px}
+.hunter-chat{border:var(--b);background:var(--paper);margin-top:20px;display:grid;grid-template-columns:.9fr 1.1fr}
+.hunter-side{padding:22px;border-right:var(--b)}
+.hunter-side h2{font-size:clamp(28px,4vw,48px);line-height:.9}
+.hunter-side h2 em{font-family:'Instrument Serif';font-style:italic;font-weight:400}
+.hunter-side p{font-size:14px;line-height:1.7;margin-top:12px;color:var(--muted)}
+.hunter-main{padding:22px;display:flex;flex-direction:column;gap:12px;min-height:420px}
+.hunter-progress{display:flex;gap:6px;align-items:center}
+.hunter-progress i{flex:1;height:6px;background:#eee;border:var(--b2);display:block}
+.hunter-progress i.on{background:var(--accent)}
+.hunter-progress span{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.hunter-msgs{display:flex;flex-direction:column;gap:10px;min-height:180px}
+.hunter-msg{border:var(--b2);padding:12px 14px;font-size:14px;line-height:1.6;max-width:88%;background:var(--bg)}
+.hunter-msg.bot{align-self:flex-start}
+.hunter-msg.user{align-self:flex-end;background:var(--ink);color:#fff}
+.hunter-chips{display:flex;flex-wrap:wrap;gap:8px}
+.hunter-chip{border:var(--b2);background:var(--paper);padding:10px 14px;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.hunter-chip:hover{background:var(--ink);color:#fff}
+.hunter-result{border-top:var(--b);margin-top:8px;padding-top:16px;display:none}
+.hunter-result.show{display:block}
+.hunter-result h3{font-size:22px;line-height:.95}
+.hunter-result h3 em{font-family:'Instrument Serif';font-style:italic;font-weight:400}
+@media(max-width:1024px){.hunter-chat{grid-template-columns:1fr}.hunter-side{border-right:0;border-bottom:var(--b)}}
+</style>
+<div class="overlay" id="overlay"></div>
+<header class="header"><a href="/" class="logo"><span class="logo-mark">{{ hc.navbar.logo }}</span><span>{{ hc.navbar.title }}</span></a><nav class="nav">{% for item in hc.navbar.list %}<a href="{{ item.url }}">{{ item.name }}</a>{% endfor %}</nav><a href="{{ hc.navbar.button.url }}" class="btn btn-accent" target="_blank">{{ hc.navbar.button.text }}</a><button class="hamburger" id="hamburger" aria-label="Open menu"><span></span></button></header>
+<nav class="mobile-nav" id="mobileNav"><div class="mobile-nav-links">{% for item in hc.navbar.list %}<a href="{{ item.url }}">{{ item.name }} <em>{{ item.no }}</em></a>{% endfor %}<a href="{{ hc.navbar.button.url }}" target="_blank">{{ hc.navbar.button.text }} <em>{{ hc.navbar.list | length + 1 }}</em></a></div><div class="mobile-foot"><span>© 2026 {{ hc.navbar.title }}</span><span>Premium Themes That Convert</span></div></nav>
+<section class="hunter-wrap">
+  <div class="hunter-head">
+    <p class="mono">Theme Hunter — Premium</p>
+    <h1 class="huge display">Tell me your project.<br><em>I'll find your premium theme.</em></h1>
+    <p class="mono" style="margin-top:12px">Premium themes for docs, SaaS, blogs. Own 100% source. One-time, not subscription.</p>
+  </div>
+  <div class="hunter-chat">
+    <div class="hunter-side">
+      <h2>How it<br><em>works.</em></h2>
+      <p>Answer 2 questions. Click a chip, or type anything.</p>
+      <p>Cloudflare AI reads your answers and picks the 3 premium themes that fit you best.</p>
+      <p>90+ Lighthouse. Lifetime ownership. Instant delivery.</p>
+    </div>
+    <div class="hunter-main">
+      <div class="hunter-progress" id="hunterProgress"><i class="on"></i><i></i><span id="hunterStep">Step 1 / 2</span></div>
+      <div class="hunter-msgs" id="hunterMsgs"></div>
+      <div class="hunter-chips" id="hunterChips"></div>
+      <div style="display:flex;gap:8px">
+        <input id="hunterInput" class="input" placeholder="Or type anything here..." aria-label="Answer Hunter">
+        <button class="btn btn-accent" id="hunterSend" type="button">Send</button>
+      </div>
+      <div class="hunter-result" id="hunterResult">
+        <h3>These 3 fit you<br><em>best.</em></h3>
+        <p class="hint" id="hunterReason"></p>
+        <div class="grid-themes mt-20" id="hunterCards"></div>
+        <div class="mt-20" style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-accent" id="hunterRestart" type="button">Start over</button>
+          <a class="btn btn-paper" href="/premium/">Browse all premium</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+(function () {
+  var WORKER_URL = 'https://fragrant-forest-3aa9.hockeycorpmarketing.workers.dev';
+  var msgs = document.getElementById('hunterMsgs');
+  var chips = document.getElementById('hunterChips');
+  var input = document.getElementById('hunterInput');
+  var sendBtn = document.getElementById('hunterSend');
+  var stepEl = document.getElementById('hunterStep');
+  var progress = document.getElementById('hunterProgress');
+  var result = document.getElementById('hunterResult');
+  var reasonEl = document.getElementById('hunterReason');
+  var cardsEl = document.getElementById('hunterCards');
+  var restartBtn = document.getElementById('hunterRestart');
+  if (!msgs || !input) return;
+
+  var FALLBACK = [
+    { title: 'Angular Car Rental Template - Car Booking, Fleet, Reservation Website', url: '/themes/angular/angularcar/', description: 'Angular car rental website template with booking form, fleet management, Decap CMS, SEO ready.', price: '65', is_premium: true },
+    { title: 'Docuna - Astro Starlight Docs Template - Documentation and Landing', url: '/themes/astro/astro-documentation-starlight-docuna/', description: 'Astro Starlight documentation template with landing page, search, sidebar nav, dark mode.', price: '35', is_premium: true },
+    { title: 'Astro Car Rental Template - Car Booking, Fleet, Reservation Website', url: '/themes/astro/astrocar-website/', description: 'Astro car rental website template with booking form, fleet gallery, detail, reservation system.', price: '45', is_premium: true },
+    { title: 'Blacks - Astro Multipurpose Template - Portfolio, Gallery, Blog, Landing', url: '/themes/astro/blacks-complete-astro-themes/', description: 'Astro multipurpose dark template with portfolio, image gallery, video gallery, blog, landing.', price: '65', is_premium: true },
+    { title: 'Finance App - Astro Startup Template - SaaS, Finance, App Landing', url: '/themes/astro/new-astro-js-multipurpose-themes-financeapp/', description: 'Astro startup finance template with SaaS landing, finance app, pricing, blog, contact.', price: '55', is_premium: true },
+    { title: 'PaperHouse - Astro Bento Portfolio Template - Works, Blog, Docs, Order', url: '/themes/astro/paperhouse-astro-themes/', description: 'Premium Astro 7 + Tailwind 4 bento portfolio template with works, blog, docs, and order page.', price: '45', is_premium: true },
+    { title: 'Docus - Astro Starlight Docs Template - Documentation, Blog, Landing', url: '/themes/astro/starlight-doc-astro-js/', description: 'Astro Starlight docs template with documentation, blog, landing page, search, sidebar, dark mode.', price: '65', is_premium: true },
+    { title: 'ForgeDocs — All-in-One Astro Starlight Theme for Landing Page, Documentation, and Blog', url: '/themes/astro/starlight-landing-page-blog-docs-astro-js/', description: 'Premium Astro Starlight theme that combines a landing page, documentation, and blog.', price: '79', is_premium: true },
+    { title: 'BlazorForge — Production-Ready Blazor Web Themes for .NET Developers', url: '/themes/blazor/blazor-forge-premium-themes-decap-cms/', description: 'Premium Blazor WebAssembly theme built for .NET developers.', price: '149', is_premium: true },
+    { title: 'Text-X Pro - Bludit Minimalist Blog Template - Clean, Minimal', url: '/themes/bludit/clean-minimalis-blog-text-x/', description: 'Bludit minimalist blog template with clean design, fast, SEO auto, flat-file no database.', price: '55', is_premium: true },
+    { title: 'Creative Agency - Bludit Agency Template - Startup, Portfolio, Landing', url: '/themes/bludit/creative-agency-premium/', description: 'Bludit creative agency template with startup landing, portfolio, minimalist. Flat-file, no database.', price: '55', is_premium: true },
+    { title: 'Darkco - Bludit Dark Mode Blog Template - Dark Modern', url: '/themes/bludit/darkco-dark-website-blog/', description: 'Bludit dark mode blog template with dark modern design, clean. Flat-file no database.', price: '55', is_premium: true },
+    { title: 'Bludic Pro - Bludit Ionic Mobile Template - PWA, App UI', url: '/themes/bludit/mobilewebsite-app-ui-bludicpro/', description: 'Bludit Ionic mobile template with PWA, app UI, mobile website. Flat-file CMS.', price: '65', is_premium: true },
+    { title: 'Tailwind Blog - Bludit Tailwind CSS Template - Minimalist Blog', url: '/themes/bludit/tailwind-cms/', description: 'Bludit Tailwind CSS blog template with minimalist design, fast, SEO auto, flat-file.', price: '65', is_premium: true },
+    { title: 'Docusar - Docusaurus Docs Template - Documentation, Blog, Landing', url: '/themes/docusaurus/docusar-new-docusaurus-template/', description: 'Docusaurus documentation template with docs, blog, landing page, dark mode, search.', price: '75', is_premium: true },
+    { title: 'Nocturne - Premium Docusaurus Template - Docs, Blog, Decap CMS, Search', url: '[STRIPPED 77 bytes]', description: 'Premium Docusaurus documentation template with docs, blog, landing, Decap CMS, Pagefind search.', price: '145', is_premium: true },
+    { title: 'Dax Pro Premium .NET Static Site Generator Theme Decap CMS', url: '[STRIPPED 75 bytes]', description: 'Premium .NET static site generator theme with Decap CMS built in. Blazor WASM alternative.', price: '199', is_premium: true },
+    { title: 'Captaline - Eleventy Company Profile Template - Business, Startup, Landing', url: '/themes/eleventy/captaline/', description: 'Eleventy company profile template with business landing, portfolio, startup. Tina CMS.', price: '65', is_premium: true },
+    { title: 'Litov - Eleventy Minimalist Template - Clean Blog, Landing, Portfolio', url: '/themes/eleventy/litov-jamstack-cms/', description: 'Eleventy minimalist template with clean blog, landing, portfolio. Tina CMS.', price: '99', is_premium: true },
+    { title: 'RentCar - Gatsby JS Car Rental Theme with Headless Decap CMS', url: '/themes/gatsby/rentcar-gatsby-themes/', description: 'Premium Gatsby JS theme for car rental, limousine, and party bus websites.', price: '79', is_premium: true },
+    { title: 'GAX Pro — Premium Go Static Site Generator Theme | Hugo Alternative', url: '/themes/golang/ssg-jamstack-hugo-brother-gaxpro/', description: 'Premium Go static site generator theme and Hugo alternative.', price: '155', is_premium: true },
+    { title: 'Cubber - Jekyll Cyber Template - Futuristic, Multipurpose, Portfolio', url: '/themes/jekyll/new-jekyll-themes-template-cubber/', description: 'Jekyll cyber futuristic template with portfolio, blog, gallery, services, author.', price: '65', is_premium: true },
+    { title: 'LUAX PRO - Lua Static Site Generator with Decap CMS for 【entity-Roblox¦canonical_name=Roblox】 Dev and Multipurpose Website', url: '/themes/lua/luablox-【entity-roblox¦canonical_name=Roblox】-themes-web/', description: 'Premium Lua static site generator with Decap CMS, full docs system, and multipurpose theme.', price: '145', is_premium: true },
+    { title: 'Velat — Premium Next.js 16 Theme for AI Startups', url: '/themes/next/velat-next-js-themes/', description: 'Buy the Velat Next.js 16 theme for AI startups and SaaS products. 28 pre-rendered pages.', price: '49', is_premium: true },
+    { title: 'Nuxas - Nuxt 4 Frontend Theme for SaaS & Startup Websites', url: '/themes/nuxt/nuxas-nuxt-js-themes/', description: 'Production-ready Nuxt 4 frontend theme with strict TypeScript, SEO pipeline, dark mode.', price: '59', is_premium: true },
+    { title: 'Elegan and modern markdown website themes template', url: '/themes/pico/modernwebsitethemes-template-picobook/', description: 'Build your project with modern and elegant website blog markdown concept by using picobook pro.', price: '39', is_premium: true },
+    { title: 'Piconic Mobile Webiste App UI Design', url: '/themes/pico/piconic-mobile-website-ui/', description: 'All in one modern website and mobile app ui design or android app with piconic PHP markdown.', price: '59', is_premium: true },
+    { title: 'Pycora Pro - Python Static Site Template - Bento Grid, Decap CMS, Portfolio', url: '/themes/python/pycora-pro-new-python-ssg-seo-fast-jamstack/', description: 'Premium Python static site template with bento grid, Decap CMS, portfolio filter, pricing, FAQ, blog.', price: '145', is_premium: true },
+    { title: 'React Car Rental Template - Booking, Fleet, Limousine Website', url: '/themes/react/rentcar/', description: 'React car rental template with booking form, fleet list, detail, limousine, Decap CMS.', price: '65', is_premium: true },
+    { title: 'VOID — SvelteKit Theme for AI & SaaS Content-Driven Sites', url: '/themes/svelte/void-sveltekit-themes-decap-cms/', description: 'A SvelteKit theme for AI and SaaS founders. Content collections in JSON and Markdown.', price: '69', is_premium: true }
+  ];
+
+  var themes = FALLBACK.slice();
+  var runId = 0;
+  var answerResolve = null;
+
+  var PROJECT_KW = [
+    ['Car Rental', ['car rental', 'car booking']],
+    ['Docs', ['docs', 'documentation']],
+    ['Portfolio', ['portfolio']],
+    ['SaaS / Landing', ['saas', 'startup', 'finance app', 'landing']],
+    ['Agency / Company', ['agency', 'company profile']],
+    ['Mobile / App UI', ['mobile', 'app ui', 'pwa']],
+    ['Multipurpose', ['multipurpose']],
+    ['Blog', ['blog']]
+  ];
+  var STACK_LABELS = { astro: 'Astro', bludit: 'Bludit', docusaurus: 'Docusaurus', eleventy: 'Eleventy', next: 'Next.js', nuxt: 'Nuxt', svelte: 'SvelteKit', gatsby: 'Gatsby', jekyll: 'Jekyll', golang: 'Go', dotnet: '.NET', blazor: 'Blazor', react: 'React', angular: 'Angular', lua: 'Lua', python: 'Python', pico: 'Pico' };
+
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function safeUrl(u) { if (!u) return ''; var s = String(u).trim(); return /^(https?:|\/)/i.test(s) ? s : ''; }
+
+  // ---------- TEMPLATING ----------
+  function messageTemplate(text, who) { return '<div class="hunter-msg ' + who + '">' + esc(text) + '</div>'; }
+  function chipTemplate(label) { return '<button class="hunter-chip" type="button">' + esc(label) + '</button>'; }
+  function themeCardTemplate(t, reason) {
+    var price = t.price && parseFloat(t.price) > 0 ? ' — $' + t.price : '';
+    var html = '<a href="' + esc(safeUrl(t.url) || '/premium/') + '" class="card">';
+    html += '<h3 class="name display">' + esc(t.title) + '<br><span>Premium' + price + '</span></h3>';
+    if (t.description) html += '<p style="font-size:13px;line-height:1.6">' + esc(String(t.description).slice(0, 140)) + '</p>';
+    if (reason || t.reason) html += '<p style="font-size:12px;line-height:1.6;color:#666">Why it fits: ' + esc(reason || t.reason) + '</p>';
+    html += '<div class="price-row"><span class="mono">View theme</span><b>→</b></div></a>';
+    return html;
+  }
+
+  function primaryProject(title) {
+    var t = String(title || '').toLowerCase(); var best = null;
+    PROJECT_KW.forEach(function (pair) { pair[1].forEach(function (k) { var i = t.indexOf(k); if (i >= 0 && (!best || i < best.pos)) best = { pos: i, label: pair[0] }; }); });
+    return best ? best.label : 'Multipurpose';
+  }
+  function premium() { return themes.filter(function (t) { return t.is_premium === true && parseFloat(t.price || 0) > 0; }); }
+
+  function buildQuestions() {
+    var list = premium();
+    var stackCount = {}, projectCount = {};
+    list.forEach(function (t) {
+      var s = String(t.url || '').split('/').filter(Boolean)[1] || '';
+      if (s) stackCount[s.toLowerCase()] = (stackCount[s.toLowerCase()] || 0) + 1;
+      var p = primaryProject(t.title); projectCount[p] = (projectCount[p] || 0) + 1;
+    });
+    var stackChips = Object.keys(stackCount).sort(function (a, b) { return stackCount[b] - stackCount[a]; }).map(function (s) { return STACK_LABELS[s] || (s.charAt(0).toUpperCase() + s.slice(1)); });
+    var projectChips = PROJECT_KW.map(function (pair) { return pair[0]; }).filter(function (label) { return projectCount[label] > 0; });
+    return [
+      { q: 'What are you building? Tell me anything.', chips: projectChips },
+      { q: 'Any stack in mind? Or anything easy is fine?', chips: stackChips.concat(['Anything easy']) }
+    ];
+  }
+
+  function pickLocally(answers) {
+    var joined = answers.join(' ').toLowerCase();
+    var norm = function (s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ''); };
+    var joinedNorm = norm(joined);
+    var catalog = premium().map(function (t) {
+      var stack = String(t.url || '').split('/').filter(Boolean)[1] || '';
+      return { title: t.title, url: t.url, description: t.description, price: parseFloat(t.price || 0) || 0, stack: stack.toLowerCase(), project: primaryProject(t.title), hasStarlight: (String(t.title || '') + ' ' + String(t.description || '')).toLowerCase().indexOf('starlight') >= 0 };
+    });
+    var wantStack = '';
+    catalog.forEach(function (t) { if (!wantStack && (joinedNorm.indexOf(norm(t.stack)) >= 0 || joinedNorm.indexOf(norm(STACK_LABELS[t.stack] || '')) >= 0)) wantStack = t.stack; });
+    if (joinedNorm.indexOf('golang') >= 0 || joinedNorm.indexOf('hugo') >= 0) wantStack = 'golang';
+    if (joinedNorm.indexOf('sveltekit') >= 0) wantStack = 'svelte';
+    if (joinedNorm.indexOf('nextjs') >= 0) wantStack = 'next';
+    var wantStarlight = joined.indexOf('starlight') >= 0;
+    if (wantStarlight) wantStack = 'astro';
+    var wantProject = '';
+    PROJECT_KW.forEach(function (pair) { if (!wantProject && (joined.indexOf(pair[0].toLowerCase().split(' / ')[0]) >= 0 || joined.indexOf(pair[0].toLowerCase()) >= 0)) wantProject = pair[0]; });
+    if (joined.indexOf('car rental') >= 0 || joined.indexOf('booking') >= 0) wantProject = 'Car Rental';
+    if (joined.indexOf('company') >= 0 || joined.indexOf('agency') >= 0) wantProject = 'Agency / Company';
+    if (joined.indexOf('mobile') >= 0 || joined.indexOf('app ui') >= 0) wantProject = 'Mobile / App UI';
+    if (joined.indexOf('multipurpose') >= 0) wantProject = 'Multipurpose';
+    function apply(items, useStack, useProject) {
+      return items.filter(function (t) {
+        if (useStack && wantStack && t.stack !== wantStack) return false;
+        if (useStack && wantStarlight && !t.hasStarlight) return false;
+        if (useProject && wantProject && t.project !== wantProject) return false;
+        return true;
+      });
+    }
+    var pool = apply(catalog, true, true);
+    if (!pool.length) pool = apply(catalog, true, false);
+    if (!pool.length) pool = catalog;
+    return pool.map(function (t) {
+      var s = 0;
+      if (wantStack && t.stack === wantStack) s += 50;
+      if (wantStarlight && t.hasStarlight) s += 20;
+      if (wantProject && t.project === wantProject) s += 40;
+      return { t: t, score: s };
+    }).sort(function (a, b) { return b.score - a.score || a.t.price - b.t.price || a.t.title.localeCompare(b.t.title); }).slice(0, 3).map(function (x) { return x.t; });
+  }
+
+  function addMsg(text, who) { msgs.insertAdjacentHTML('beforeend', messageTemplate(text, who)); msgs.scrollTop = msgs.scrollHeight; }
+  function setProgress(step) {
+    var bars = progress.querySelectorAll('i');
+    bars.forEach(function (b, i) { b.className = i < step ? 'on' : ''; });
+    stepEl.textContent = 'Step ' + Math.min(step + 1, 2) + ' / 2';
+  }
+  function ask(questions, step) {
+    return new Promise(function (resolve) {
+      answerResolve = resolve;
+      setProgress(step);
+      addMsg(questions[step].q, 'bot');
+      chips.innerHTML = '';
+      questions[step].chips.forEach(function (c) {
+        chips.insertAdjacentHTML('beforeend', chipTemplate(c));
+        chips.lastElementChild.addEventListener('click', function () { answer(c); });
+      });
+      input.focus();
+    });
+  }
+  function answer(v) {
+    if (!answerResolve) return;
+    var value = (v != null ? v : input.value || '').trim();
+    if (!value) return;
+    var resolve = answerResolve; answerResolve = null;
+    chips.innerHTML = '';
+    addMsg(value, 'user');
+    input.value = '';
+    resolve(value);
+  }
+  function showResult(picks, summary) {
+    var valid = (picks || []).filter(function (p) { return p && p.title && p.url; });
+    if (!valid.length) valid = premium().slice(0, 3);
+    reasonEl.textContent = summary || 'Based on your answers, these are the closest matches.';
+    cardsEl.innerHTML = valid.slice(0, 3).map(function (t) { return themeCardTemplate(t, t.reason); }).join('');
+    result.classList.add('show');
+    result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+  async function fetchWithTimeout(url, options, ms) {
+    var c = ('AbortController' in window) ? new AbortController() : null;
+    var timer = c ? setTimeout(function () { c.abort(); }, ms || 12000) : null;
+    try { return await fetch(url, Object.assign({}, options, c ? { signal: c.signal } : {})); }
+    finally { if (timer) clearTimeout(timer); }
+  }
+  function refreshThemes() {
+    fetchWithTimeout('/themes-index.json', { cache: 'no-cache' }, 10000)
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        var list = Array.isArray(d) ? d : (d && Array.isArray(d.themes) ? d.themes : null);
+        if (list && list.length) themes = list;
+      }).catch(function () {});
+  }
+  async function searchWithWorker(answers) {
+    try {
+      var r = await fetchWithTimeout(WORKER_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ answers: answers }) }, 15000);
+      if (r.status === 429) return { rateLimited: true, picks: [] };
+      var d = r.ok ? await r.json() : null;
+      if (d && Array.isArray(d.picks) && d.picks.length) return { rateLimited: false, picks: d.picks, summary: d.summary || '' };
+      return { rateLimited: false, picks: [] };
+    } catch (e) { return { rateLimited: false, picks: [] }; }
+  }
+  async function run() {
+    var myRun = ++runId;
+    var answers = [];
+    msgs.innerHTML = '';
+    result.classList.remove('show');
+    addMsg('Hey, tell me your project, I will find your premium theme.', 'bot');
+    var questions = buildQuestions();
+    refreshThemes();
+    for (var step = 0; step < questions.length; step++) {
+      var a = await ask(questions, step);
+      if (myRun !== runId) return;
+      answers.push(a);
+    }
+    addMsg('Hunter is searching...', 'bot');
+    var res = await searchWithWorker(answers);
+    if (myRun !== runId) return;
+    if (res.rateLimited) { addMsg('AI is at its limit right now, showing local matches instead.', 'bot'); showResult(pickLocally(answers), 'Local match (AI limit). Based on your answers:'); return; }
+    if (res.picks.length) { showResult(res.picks, res.summary); return; }
+    showResult(pickLocally(answers), 'Based on your answers, these are the closest matches.');
+  }
+  sendBtn.addEventListener('click', function () { answer(); });
+  input.addEventListener('keydown', function (e) { if (e.key === 'Enter') answer(); });
+  restartBtn.addEventListener('click', function () { answerResolve = null; run(); });
+  run();
+})();
+</script>
