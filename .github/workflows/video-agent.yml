@@ -1,3 +1,242 @@
+name: video-agent
+
+on:
+  schedule:
+    - cron: '0 0 */2 * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'test = unlisted, live = public'
+        required: false
+        default: 'test'
+        type: choice
+        options: [test, live]
+      dry_run:
+        description: 'true = render + QC only, no upload'
+        required: false
+        default: 'false'
+        type: choice
+        options: ['false', 'true']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: video-agent
+  cancel-in-progress: false
+
+jobs:
+  make-video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install deps
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y gcc espeak-ng jq curl ffmpeg fonts-dejavu-core
+          pip install -q edge-tts google-api-python-client google-auth-oauthlib google-auth
+          ffmpeg -hide_banner -encoders 2>/dev/null > /tmp/enc.txt
+          grep -q libx264 /tmp/enc.txt || { echo "libx264 missing"; exit 1; }
+
+      - name: Build CAX SSG
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p site
+          gcc -O2 -std=c11 -o cax-chat-index src/chat/chat_json.c src/chat/chat_main.c
+          ./cax-chat-index content/themes site/themes-index.json
+
+      - name: Lock - Validate Themes Index
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 << 'PY'
+          import json, sys, os, glob
+          candidates = ['themes-index.json', 'index-template.json', 'site/themes-index.json', 'site/index-template.json']
+          found = next((c for c in candidates if os.path.exists(c)), None)
+          if not found:
+              hits = glob.glob('**/themes-index.json', recursive=True) + glob.glob('**/index-template.json', recursive=True)
+              found = hits[0] if hits else None
+          if not found:
+              print("SCHEMA FAIL: themes-index.json missing"); sys.exit(1)
+          open('themes-file.txt','w').write(found)
+          data = json.load(open(found))
+          if not isinstance(data, list):
+              print("SCHEMA FAIL: must be JSON array"); sys.exit(1)
+          ALLOWED = {"title","slug","url","image","demo","description","price","is_free","is_premium","tags"}
+          for i, o in enumerate(data):
+              for f in ["title","slug","url","is_free","is_premium"]:
+                  if f not in o:
+                      print(f"SCHEMA FAIL item {i} missing {f}"); sys.exit(1)
+              for k in o:
+                  if k not in ALLOWED:
+                      print(f"SCHEMA FAIL item {i} unknown field {k}"); sys.exit(1)
+              if o.get("is_free") and o.get("is_premium"):
+                  print(f"SCHEMA FAIL {o['slug']} free+premium"); sys.exit(1)
+              if not str(o.get("url","")).startswith("/themes/"):
+                  print(f"SCHEMA FAIL {o['slug']} url not /themes/"); sys.exit(1)
+          print(f"SCHEMA OK: {len(data)} themes locked")
+          PY
+
+      - name: Pick + AI Script
+        shell: bash
+        env:
+          OPENROUTER_KEY: ${{ secrets.OPENROUTER_KEY }}
+          GH_RUN_ID: ${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          git pull --rebase || true
+          touch used-slugs.txt used-titles.txt used-hooks.txt used-scripts-hash.txt ledger.jsonl
+          python3 << 'PY'
+          import json, re, os, glob, sys
+          candidates = ['themes-index.json', 'index-template.json', 'site/themes-index.json', 'site/index-template.json']
+          found = next((c for c in candidates if os.path.exists(c)), None)
+          if not found:
+              hits = glob.glob('**/themes-index.json', recursive=True) + glob.glob('**/index-template.json', recursive=True)
+              found = hits[0] if hits else None
+          if not found:
+              sys.exit(1)
+          open('themes-file.txt','w').write(found)
+          data = json.load(open(found))
+          used_slugs  = set(l.strip() for l in open('used-slugs.txt') if l.strip())
+          used_titles = set(l.strip().lower() for l in open('used-titles.txt') if l.strip())
+          used_hooks  = set(l.strip().lower() for l in open('used-hooks.txt') if l.strip())
+          used_hashes = set(l.strip() for l in open('used-scripts-hash.txt') if l.strip())
+          def stack_of(o):
+              m = re.search(r'/themes/([^/]+)/', o.get('url','') or '')
+              return m.group(1) if m else 'unknown'
+          free = prem = None
+          for o in data:
+              if o.get('slug') in used_slugs: continue
+              if not o.get('is_free'): continue
+              s = stack_of(o)
+              for p in data:
+                  if p.get('slug') in used_slugs: continue
+                  if p.get('is_premium') and stack_of(p) == s:
+                      free, prem = o, p; break
+              if free: break
+          if not free or not prem:
+              print("NO PAIR FOUND - all themes used, skip this run")
+              open('skip.txt','w').write('NO_PAIR')
+              sys.exit(0)
+          open('theme-free.json','w').write(json.dumps(free))
+          open('theme-prem.json','w').write(json.dumps(prem))
+          open('free-slug.txt','w').write(free['slug'])
+          open('prem-slug.txt','w').write(prem['slug'])
+          open('stack.txt','w').write(stack_of(free))
+          open('used-titles-lower.json','w').write(json.dumps(list(used_titles)))
+          open('used-hooks-lower.json','w').write(json.dumps(list(used_hooks)))
+          open('used-hashes.json','w').write(json.dumps(list(used_hashes)))
+          sys_prompt = (
+            "You are a viral YouTube Shorts script writer. ONLY ENGLISH. Never Indonesian. "
+            "Only use data from THEME_FREE and THEME_PREMIUM. Do not invent features, prices, or links. "
+            "Output exact format: HOOK: 1 sentence, max 12 words, pain + benefit + number, MUST be first sentence of SCRIPT "
+            "| SCRIPT: 75-90 words ONLY. Structure: S1=HOOK. S2-3=Free benefit + proof. S4-5=2 Premium advantages. "
+            "S6=use case. Last=CTA check link in description. Spoken only, natural American English, no intro, no hey guys. "
+            "| TITLE: max 60 chars, keyword first, format: [STACK] Free vs Premium - [FREE TITLE] vs [PREMIUM TITLE] "
+            "| CAPTION: 1 sentence, keyword STACK + category "
+            "| DESCRIPTION: Line1 keyword + benefit. Line2 Free vs Premium difference. Line3 CTA check link. "
+            "| HASHTAG: exactly 3: 1 stack, 1 category, 1 #Shorts "
+            "| CTA: 1 sentence, check link in description to try Free and get Premium."
+          )
+          base = {"messages": [
+            {"role":"system","content":sys_prompt},
+            {"role":"user","content":json.dumps(free)+" "+json.dumps(prem)}
+          ]}
+          open('payload-base.json','w').write(json.dumps(base))
+          PY
+          if [ -f skip.txt ]; then echo "SKIP: no pair available"; exit 0; fi
+          MODELS="meta-llama/llama-3.1-8b-instruct:free qwen/qwen3-235b-a22b:free"
+          SUCCESS=0
+          for ATTEMPT in 1 2 3 4; do
+            for MODEL in $MODELS; do
+              MODEL="$MODEL" python3 -c "import json,os; p=json.load(open('payload-base.json')); p['model']=os.environ['MODEL']; open('payload.json','w').write(json.dumps(p))"
+              if curl -s --fail --retry 2 -m 120 https://openrouter.ai/api/v1/chat/completions -H "Authorization: Bearer $OPENROUTER_KEY" -H "Content-Type: application/json" -d @payload.json > script-raw.json; then
+                break
+              else
+                echo '{"error":"curl"}' > script-raw.json
+              fi
+            done
+            python3 << 'PY'
+            import json, re, sys, hashlib, os
+            try:
+                d = json.load(open('script-raw.json'))
+            except Exception as e:
+                print(f"JSON ERROR {e}"); sys.exit(2)
+            if 'choices' not in d:
+                print(f"OPENROUTER {d}"); sys.exit(2)
+            txt = d['choices'][0]['message']['content']
+            for w in ['yang','dan','atau','untuk','dengan','ini','itu','kamu','gratis','coba','beli']:
+                if re.search(r'\b'+w+r'\b', txt.lower()):
+                    print(f"NOT ENGLISH {w}"); sys.exit(2)
+            vals = {}
+            for k in ['HOOK','SCRIPT','TITLE','CAPTION','DESCRIPTION','HASHTAG','CTA']:
+                m = re.search(rf'{k}:\s*(.*?)(?=\s*\|\s*(?:HOOK|SCRIPT|TITLE|CAPTION|DESCRIPTION|HASHTAG|CTA):|$)', txt, re.S)
+                if m: vals[k] = m.group(1).strip().replace('\n',' ').strip()
+            for k in ['HOOK','SCRIPT','TITLE','CAPTION','DESCRIPTION','HASHTAG','CTA']:
+                if not vals.get(k):
+                    print(f"missing {k}"); sys.exit(2)
+            vals['TITLE'] = vals['TITLE'][:60]
+            if 'Free' not in vals['TITLE'] or 'Premium' not in vals['TITLE']:
+                print("TITLE no SEO"); sys.exit(3)
+            wc = len(vals['SCRIPT'].split()); print(f"WORDS {wc}")
+            if wc < 70 or wc > 95:
+                print(f"SCRIPT {wc} words, must be 70-95"); sys.exit(3)
+            if vals['HASHTAG'].count('#') != 3:
+                print("HASHTAG must be 3"); sys.exit(3)
+            hook_norm = vals['HOOK'].lower().strip('. ')
+            first_sent = vals['SCRIPT'].split('. ')[0].lower()
+            if not first_sent.startswith(hook_norm):
+                print("HOOK != first sentence"); sys.exit(3)
+            used_titles = set(json.load(open('used-titles-lower.json')))
+            used_hooks  = set(json.load(open('used-hooks-lower.json')))
+            used_hashes = set(json.load(open('used-hashes.json')))
+            tl = vals['TITLE'].lower().strip()
+            hl = vals['HOOK'].lower().strip()
+            sh = hashlib.sha256(vals['SCRIPT'].lower().strip().encode()).hexdigest()
+            if tl in used_titles or hl in used_hooks or sh in used_hashes:
+                print("DUPLICATE"); sys.exit(3)
+            for k in ['HOOK','SCRIPT','TITLE','CAPTION','DESCRIPTION','HASHTAG','CTA']:
+                open(k.lower()+'.txt','w').write(vals[k])
+            open('speak.txt','w').write(vals['SCRIPT'])
+            open('title.txt','w').write(vals['TITLE'])
+            open('script-hash.txt','w').write(sh)
+            safe = re.sub(r'[^a-z0-9]+','-', vals['TITLE'].lower()).strip('-')[:50]
+            open('video-name.txt','w').write(f"{safe}-{os.environ.get('GH_RUN_ID','0')}")
+            free = json.load(open('theme-free.json'))
+            prem = json.load(open('theme-prem.json'))
+            open('link.txt','w').write("https://www.hockeycomputindo.com" + prem.get('url',''))
+            img = prem.get('image') or free.get('image') or ''
+            open('shot-src.txt','w').write("https://res.cloudinary.com/hockeycomputindo/image/upload/" + img if img else "")
+            open('demo.txt','w').write(prem.get('demo') or free.get('demo') or '')
+            key = hashlib.sha256(f"{free['slug']}|{prem['slug']}|{sh}".encode()).hexdigest()[:16]
+            open('idem-key.txt','w').write(key)
+            sys.exit(0)
+            PY
+            CODE=$?
+            if [ $CODE -eq 0 ]; then
+              SUCCESS=1
+              break
+            elif [ $CODE -eq 3 ]; then
+              python3 -c "import json; p=json.load(open('payload-base.json')); p['messages'][1]['content']+=' IMPORTANT: Previous failed - SCRIPT 70-95 WORDS, hook=first sentence, COMPLETELY DIFFERENT angle.'; open('payload-base.json','w').write(json.dumps(p))"
+            elif [ $ATTEMPT -eq 4 ]; then
+              echo "STOP 4 attempts failed"; exit 1
+            fi
+          done
+          [ $SUCCESS -eq 1 ] || { echo "STOP 4 attempts failed"; exit 1; }
+          KEY=$(cat idem-key.txt)
+          if grep -q "$KEY" ledger.jsonl 2>/dev/null; then
+            echo "SKIP already published"
+            echo "SKIP" > skip.txt
+            exit 0
+          fi
       - name: Voice + Render
         shell: bash
         run: |
