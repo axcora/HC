@@ -35,41 +35,9 @@ jobs:
           ffmpeg -encoders | grep -q libx264 || { echo "FATAL: libx264 tidak ada"; exit 1; }
       - name: Lock - Validate Themes Index
         run: |
-          # AUTO-DETECT: site/ itu folder HASIL BUILD, bukan source. Di Actions, site/ belum ada.
-          # Cari file source-nya: themes-index.json / index-template.json di root / content / src / data
-          ls -la
-          echo "--- cari file themes ---"
-          find . -maxdepth 3 -name "*themes-index.json" -o -name "*index-template.json" | head -20
           python3 << 'PY'
-          import json, sys, os, glob
-          # Urutan cari: source dulu, baru hasil build
-          candidates = [
-            'themes-index.json',
-            'index-template.json',
-            'content/themes-index.json',
-            'content/index-template.json',
-            'src/themes-index.json',
-            'src/index-template.json',
-            '_data/themes-index.json',
-            'data/themes-index.json',
-            'site/themes-index.json',
-            'site/index-template.json',
-          ]
-          # + auto find apapun yang namanya *themes-index.json / *index-template.json
-          for f in glob.glob('**/*themes-index.json', recursive=True) + glob.glob('**/*index-template.json', recursive=True):
-              if f not in candidates and 'node_modules' not in f and '.git/' not in f:
-                  candidates.append(f)
-          found = None
-          for c in candidates:
-              if os.path.exists(c):
-                  found = c; break
-          if not found:
-              print("FATAL: themes-index / index-template tidak ketemu. Candidates:", candidates)
-              print("Isi repo:"); os.system("find . -maxdepth 3 -type f | head -50")
-              sys.exit(1)
-          print(f"THEMES FILE: {found}")
-          open('themes-file.txt','w').write(found)
-          data = json.load(open(found))
+          import json, sys
+          data = json.load(open('site/themes-index.json'))
           assert isinstance(data, list), "themes-index.json harus JSON array"
           ALLOWED = {"title","slug","url","image","demo","description","price","is_free","is_premium","tags"}
           for i, o in enumerate(data):
@@ -91,7 +59,7 @@ jobs:
           touch used-slugs.txt used-titles.txt used-hooks.txt used-scripts-hash.txt ledger.jsonl
           python3 << 'PY'
           import json, re
-          data = json.load(open(open('themes-file.txt').read().strip()))
+          data = json.load(open('site/themes-index.json'))
           used_slugs = set(l.strip() for l in open('used-slugs.txt') if l.strip())
           used_titles = set(l.strip().lower() for l in open('used-titles.txt') if l.strip())
           used_hooks = set(l.strip().lower() for l in open('used-hooks.txt') if l.strip())
@@ -154,12 +122,8 @@ jobs:
             if tl in used_titles or hl in used_hooks or sh in used_hashes: print("DUPLIKAT"); sys.exit(3)
             for k in ['HOOK','SCRIPT','TITLE','CAPTION','DESCRIPTION','HASHTAG','CTA']: open(k.lower()+'.txt','w').write(vals[k])
             open('speak.txt','w').write(vals['SCRIPT']); open('title.txt','w').write(vals['TITLE']); open('script-hash.txt','w').write(sh)
-            # NAMA FILE ANTI-DUPLIKAT: slug-free + slug-prem + run_id + hash-script (8 char)
-            run_id = os.environ.get('GH_RUN_ID','0')
-            fname = f"{free['slug']}-{prem['slug']}-{run_id}-{sh[:8]}"
-            fname = re.sub(r'[^a-z0-9-]+','-', fname.lower()).strip('-')
-            assert fname and len(fname) <= 120, "nama file tidak valid"
-            open('video-name.txt','w').write(fname)
+            safe = re.sub(r'[^a-z0-9]+','-', vals['TITLE'].lower()).strip('-')[:50]
+            open('video-name.txt','w').write(f"{safe}-{os.environ.get('GH_RUN_ID','0')}")
             free = json.load(open('theme-free.json')); prem = json.load(open('theme-prem.json'))
             open('link.txt','w').write("https://www.hockeycomputindo.com" + prem.get('url',''))
             img = prem.get('image') or free.get('image') or ''
@@ -240,7 +204,7 @@ jobs:
                   lines.append(f"Dialogue: 0,{fmt(st)},{fmt(en)},Karaoke,,0,0,0,,{''.join(parts).strip()}")
           open('captions.ass','w').write(header + "\n".join(lines)); print(f"ASS {len(lines)} chunks")
           PY
-          ffmpeg -y -loop 1 -i shot.png -i voice.mp3 -filter_complex "[0:v]scale=800:1422:force_original_aspect_ratio=increase,crop=800:1422,zoompan=z='min(zoom+0.00013,1.12)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1500:s=720x1280:fps=30,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:textfile=hook-esc.txt:fontcolor=white:fontsize=36:x=(w-text_w)/2:y=90:box=1:boxcolor=black@0.65:boxborderw=8:line_spacing=8:expansion=none:enable='lt(t,3)',drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:textfile=cta-esc.txt:fontcolor=yellow:fontsize=28:x=(w-text_w)/2:y=h-160:box=1:boxcolor=black@0.65:boxborderw=8:line_spacing=6:expansion=none:enable='gte(t,15)',ass=captions.ass[v]" -map "[v]" -map 1:a -c:v libx264 -preset veryfast -crf 30 -maxrate 900k -bufsize 1800k -tune fastdecode -profile:v high -level 4.0 -pix_fmt yuv420p -r 30 -c:a aac -b:a 64k -ac 2 -ar 44100 -shortest -movflags +faststart "$VIDEO_NAME.mp4"
+          ffmpeg -y -loop 1 -i shot.png -i voice.mp3 -filter_complex "[0:v]scale=800:1422:force_original_aspect_ratio=increase,crop=800:1422,zoompan=z='min(zoom+0.00013,1.12)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1500:s=720x1280:fps=30,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:textfile=hook-esc.txt:fontcolor=white:fontsize=36:x=(w-text_w)/2:y=90:box=1:boxcolor=black@0.65:boxborderw=8:line_spacing=8:expansion=none:enable='lt(t,3)',drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:textfile=cta-esc.txt:fontcolor=yellow:fontsize=28:x=(w-text_w)/2:y=h-160:box=1:boxcolor=black@0.65:boxborderw=8:line_spacing=6:expansion=none:enable='gte(t,15)',ass=captions.ass[v]" -map "[v]" -map 1:a -c:v libx264 -preset veryfast -crf 28 -maxrate 1200k -bufsize 2400k -profile:v high -level 4.0 -pix_fmt yuv420p -r 30 -c:a aac -b:a 96k -ac 2 -ar 44100 -shortest -movflags +faststart "$VIDEO_NAME.mp4"
           ls -lh "$VIDEO_NAME.mp4"; echo "$VIDEO_NAME.mp4" > video-file.txt
           ffmpeg -y -ss 1 -i "$VIDEO_NAME.mp4" -frames:v 1 thumb.jpg
       - name: QC Gate
@@ -251,22 +215,9 @@ jobs:
           DUR=$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 "$VF"); SIZE=$(stat -c%s "$VF")
           echo "QC dur=$DUR size=$SIZE"
           python3 -c "import sys; sys.exit(0 if 25<=float('$DUR')<=40 else 1)" || { echo "QC FAIL durasi"; exit 1; }
-          if [ "$SIZE" -lt 300000 ] || [ "$SIZE" -gt 4194304 ]; then echo "QC FAIL size (harus 0.3-4MB, ringan)"; exit 1; fi
+          if [ "$SIZE" -lt 500000 ] || [ "$SIZE" -gt 8388608 ]; then echo "QC FAIL size"; exit 1; fi
           ffmpeg -i "$VF" -af silencedetect=noise=-35dB:d=5 -f null - 2> silence.log; if grep -q "silence_start: 0" silence.log && ! grep -q "silence_end" silence.log; then echo "QC FAIL silent"; exit 1; fi
           echo "QC PASS"
-      - name: Auto Upload GitHub
-        run: |
-          set -e
-          if [ -f skip.txt ]; then exit 0; fi
-          VF=$(cat video-file.txt)
-          mkdir -p videos
-          cp "$VF" "videos/$VF"
-          ls -lh "videos/$VF"
-          git config user.name "video-agent"
-          git config user.email "video-agent@local"
-          git add "videos/$VF" || true
-          git commit -m "video-agent: add $VF" || echo "no commit - file sudah ada / tidak berubah"
-          for i in 1 2 3; do git pull --rebase --autostash || true; if git push; then echo "GITHUB UPLOAD OK: videos/$VF"; break; else echo "push retry $i"; sleep 5; fi; done
       - name: Upload + Ledger
         if: ${{ inputs.dry_run != 'true' }}
         env:
@@ -287,7 +238,7 @@ jobs:
             title = open('title.txt').read().strip()[:60]
             desc = open('description.txt').read().strip() + "\n\n" + open('caption.txt').read().strip() + "\n\nTry it here: " + open('link.txt').read().strip() + "\n\n" + open('hashtag.txt').read().strip()
             tags = [t.strip('# ').split()[0] for t in open('hashtag.txt').read().replace(',',' ').split() if t.strip().startswith('#')][:5]
-            privacy = 'public' if os.environ.get('MODE','') == 'live' else 'unlisted'
+            privacy = 'unlisted' if os.environ.get('MODE','test') == 'test' else 'public'
             body = {'snippet': {'title': title, 'description': desc, 'tags': tags, 'categoryId': '28', 'defaultLanguage': 'en'}, 'status': {'privacyStatus': privacy}}
             vf = open('video-file.txt').read().strip()
             res = yt.videos().insert(part='snippet,status', body=body, media_body=MediaFileUpload(vf, mimetype='video/mp4', resumable=True, chunksize=1024*1024*5)).execute()
@@ -315,7 +266,6 @@ jobs:
         if: always()
         with:
           name: video-mp4
-          if-no-files-found: warn
           path: |
             *.mp4
             thumb.jpg
