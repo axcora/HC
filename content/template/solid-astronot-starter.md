@@ -16,7 +16,7 @@ tags:
  - solid
  - solid.js
 layout: template-detil.cax
-date: 2026-11-22
+date: 2026-12-02
 updated: 
 ---
 

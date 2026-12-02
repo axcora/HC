@@ -302,11 +302,11 @@ static int run_curl(const char *url, const char *output_file, int timeout, int p
         snprintf(cmd, sizeof(cmd),
             "curl -sfL --max-time %d -X POST "
             "-H \"Content-Type: application/json\" "
-            "-d @\"%s\" -o \"%s\" \"%s\" 2>nul",
+            "-d @\"%s\" -o \"%s\" \"%s\" 2>/dev/null",
             timeout, output_file, output_file, url);
     } else {
         snprintf(cmd, sizeof(cmd),
-            "curl -sfL --max-time %d -A \"Mozilla/5.0\" -o \"%s\" \"%s\" 2>nul",
+            "curl -sfL --max-time %d -A \"Mozilla/5.0\" -o \"%s\" \"%s\" 2>/dev/null",
             timeout, output_file, url);
     }
     return system(cmd);
@@ -373,7 +373,7 @@ static char *call_gemini(const char *prompt) {
     if (!body) { free(prompt_esc); return NULL; }
     snprintf(body, body_cap,
         "{\"contents\":[{\"parts\":[{\"text\":\"%s\"}]}],"
-        "\"generationConfig\":{\"temperature\":0.7,\"maxOutputTokens\":16384}}",
+        "\"generationConfig\":{\"temperature\":0.5,\"maxOutputTokens\":6000}}",
         prompt_esc);
     free(prompt_esc);
 
@@ -400,11 +400,11 @@ static char *call_gemini(const char *prompt) {
     snprintf(cmd, sizeof(cmd),
         "curl -sf --max-time 180 -X POST "
         "-H \"Content-Type: application/json\" "
-        "-d @\"%s\" -o \"%s\" \"%s\" 2>nul",
+        "-d @\"%s\" -o \"%s\" \"%s\" 2>/dev/null",
         bodyfile, respfile, url);
 
     int rc = 0;
-    int retry_delay = 5;
+    int retry_delay = 15;
     for (int attempt = 0; attempt < 3; attempt++) {
         rc = system(cmd);
         if (rc == 0) break;
@@ -458,6 +458,14 @@ static char *call_gemini(const char *prompt) {
     return out;
 }
 
+static void set_today(char *p) {
+    time_t now = time(NULL);
+    struct tm *tm = localtime(&now);
+    char today[16];
+    strftime(today, sizeof(today), "%Y-%m-%d", tm);
+    char *pos = strstr(p, "2026-10-31");
+    if (pos) memcpy(pos, today, 10);
+}
 
 static int validate_article(const char *md, const char **required_urls, int url_count) {
     if (!md) return 0;
@@ -466,6 +474,14 @@ static int validate_article(const char *md, const char **required_urls, int url_
     if (!strstr(md, "title:")) { printf("  [FAIL] missing title\n"); return 0; }
     if (!strstr(md, "description:")) { printf("  [FAIL] missing description\n"); return 0; }
     if (!strstr(md, "tags:")) { printf("  [FAIL] missing tags\n"); return 0; }
+    const char *dpos = strstr(md, "description:");
+    if (dpos) {
+        const char *dstart = dpos + 12;
+        while (*dstart == ' ') dstart++;
+        const char *dend = strchr(dstart, '\n');
+        long dlen = dend ? (long)(dend - dstart) : 0;
+        if (dlen < 100 || dlen > 180) { printf("  [FAIL] description length %ld (need 100-180)\n", dlen); return 0; }
+    }
 
     int wc = word_count_body(md);
     if (wc < MIN_WORDS) {
@@ -554,8 +570,11 @@ static char *build_prompt_comparison(Theme *a, Theme *b, const char *aText, cons
         "Explore more at [All Themes](https://www.hockeycomputindo.com/themes/) and [Premium Themes](https://www.hockeycomputindo.com/premium/).\n\n"
         "RULES:\n"
         "- Total body MUST be 2000-2500 words.\n"
+        "- Use the blog title keywords in the first paragraph and in at least 2 H2 headings.\n"
         "- MUST include IN THE BODY markdown links to %s and %s using exactly the url shown above. The links MUST appear inside paragraphs.\n"
+        "- Anchor text MUST be the theme name, never generic text like click here or this theme.\n"
         "- MUST link to demos in 'See It Live'.\n"
+        "- MUST also mention both demos inside body paragraphs, not only in See It Live.\n"
         "- MUST link to /themes/ and /premium/ in 'Related Themes'.\n"
         "- ONLY use features from data. Never invent features.\n"
         "- DO NOT use: revolutionary, game-changing, seamless, cutting-edge.\n"
@@ -568,6 +587,7 @@ static char *build_prompt_comparison(Theme *a, Theme *b, const char *aText, cons
         a->title, a->demo, b->title, b->demo,
         a->url, b->url,
         dynamic_title);
+    set_today(p);
     return p;
 }
 
@@ -600,7 +620,7 @@ static char *build_prompt_review(Theme *t, const char *text, const char *demo) {
         "---\n"
         "layout: blog-detil.cax\n"
         "title: %s\n"
-        "description: %s\n"
+        "description: <120-160 chars review summary, do NOT copy the theme description verbatim>\n"
         "image: %s\n"
         "date: 2026-10-31\n"
         "tags:\n"
@@ -636,19 +656,23 @@ static char *build_prompt_review(Theme *t, const char *text, const char *demo) {
         "Explore more at [All Themes](https://www.hockeycomputindo.com/themes/) and [Premium Themes](https://www.hockeycomputindo.com/premium/).\n\n"
         "RULES (NON-NEGOTIABLE):\n"
         "- Total body MUST be 2000-2500 words.\n"
+        "- Use the blog title keywords in the first paragraph and in at least 2 H2 headings.\n"
         "- MUST include IN THE BODY a markdown link to the theme page: [%s](%s). Do NOT add domain. Use as-is.\n"
+        "- Anchor text MUST be the theme name, never generic text like click here or this theme.\n"
         "- MUST include a link to the demo in 'See It Live' section.\n"
+        "- MUST also mention the demo and /themes/ inside body paragraphs, not only in See It Live / Related Themes.\n"
         "- MUST include internal links to /themes/ and /premium/ in 'Related Themes'.\n"
         "- ONLY use features from data. Never invent features.\n"
         "- DO NOT use: revolutionary, game-changing, seamless, cutting-edge.\n"
         "- Output ONLY markdown. No code fences, no explanation.\n"
         "- The blog title MUST be exactly: \"%s\"\n",
         text, demo,
-        dynamic_title, t->description, t->image,
+        dynamic_title, t->image,
         t->title,
         t->title, t->url, t->demo,
         t->title, t->url,
         dynamic_title);
+    set_today(p);
     return p;
 }
 
@@ -704,14 +728,18 @@ static char *build_prompt_trend(const char *topic, Theme **themes, int count, co
         "Visit [Premium Themes](https://www.hockeycomputindo.com/premium/).\n\n"
         "RULES:\n"
         "- Total body MUST be 2000-2500 words.\n"
+        "- Use the blog title keywords in the first paragraph and in at least 2 H2 headings.\n"
         "- FOCUS ON OUR PREMIUM THEMES, not the trend itself.\n"
-        "- MUST include IN THE BODY a markdown link to EACH theme using exactly the url shown above (e.g. [Theme Name](/themes/astro/slug/)). Do NOT modify the URL. Do NOT add domain. Use as-is. The links MUST appear inside paragraphs, not only in frontmatter.\n"
+        "- Anchor text MUST be the theme name, never generic text like click here or this theme.\n"
+        "- MUST include IN THE BODY a markdown link to at least 5 themes using exactly the url shown above (e.g. [Theme Name](/themes/astro/slug/)). Do NOT modify the URL. Do NOT add domain. Use as-is. The links MUST appear inside paragraphs, not only in frontmatter.\n"
         "- MUST link to /premium/ at the end.\n"
+        "- MUST also mention /premium/ inside body paragraphs, not only at the end.\n"
         "- ONLY use features from data. Never invent features.\n"
         "- DO NOT use: revolutionary, game-changing, seamless, cutting-edge.\n"
         "- Output ONLY markdown. No code fences, no explanation.\n"
         "- The blog title MUST be exactly: \"%s\"\n",
         dynamic_title, image, dynamic_title);
+    set_today(p);
     return p;
 }
 
@@ -795,9 +823,9 @@ static int already_done(const char *key, const char *value) {
 static int get_task_for_today(void) {
     time_t now = time(NULL);
     struct tm *tm = localtime(&now);
-    int d = tm->tm_wday;
-    if (d == 1 || d == 4) return 2;
-    if (d == 2 || d == 5) return 3;
+    int d = (tm->tm_yday / 3) % 3;
+    if (d == 0) return 2;
+    if (d == 1) return 3;
     return 1;
 }
 
@@ -988,9 +1016,10 @@ static int do_trend(Theme *themes, int count) {
             for (int attempt = 0; attempt <= MAX_RETRIES; attempt++) {
                 char *raw = call_gemini(prompt);
                 if (!raw) break;
-                const char *required[32];
-                for (int r = 0; r < rcount; r++) required[r] = relevant[r]->url;
-                if (validate_article(raw, required, rcount)) { md = raw; break; }
+                int req_n = rcount < 5 ? rcount : 5;
+                const char *required[5];
+                for (int r = 0; r < req_n; r++) required[r] = relevant[r]->url;
+                if (validate_article(raw, required, req_n)) { md = raw; break; }
                 free(raw);
             }
             free(prompt);
@@ -1012,7 +1041,9 @@ static int do_trend(Theme *themes, int count) {
         }
 
         if (!fallback && strlen(line) > 20) {
-            fallback = strdup(line);
+            for (int s = 0; s < STACKS_COUNT; s++) {
+                if (strstr(lower, STACKS[s])) { fallback = strdup(line); break; }
+            }
         }
         line = strtok_r(NULL, "\n", &saveptr);
     }
@@ -1037,9 +1068,10 @@ static int do_trend(Theme *themes, int count) {
                 for (int attempt = 0; attempt <= MAX_RETRIES; attempt++) {
                     char *raw = call_gemini(prompt);
                     if (!raw) break;
-                    const char *required[8];
-                    for (int r = 0; r < rcount; r++) required[r] = relevant[r]->url;
-                    if (validate_article(raw, required, rcount)) { md = raw; break; }
+                    int req_n = rcount < 5 ? rcount : 5;
+                    const char *required[5];
+                    for (int r = 0; r < req_n; r++) required[r] = relevant[r]->url;
+                    if (validate_article(raw, required, req_n)) { md = raw; break; }
                     free(raw);
                 }
                 free(prompt);

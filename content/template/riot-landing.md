@@ -6,7 +6,7 @@ image_raw: https://public-files.gumroad.com/p0mefwn84ruly2gktxusdftvag67
 download: https://creativitaz.gumroad.com/l/riot-landing
 price: Free
 price_cents: 0
-sales: 2
+sales: 3
 tags:
  - themes
  - template
@@ -16,7 +16,7 @@ tags:
  - web design
  - web development
 layout: template-detil.cax
-date: 2026-11-22
+date: 2026-12-02
 updated: 
 ---
 
