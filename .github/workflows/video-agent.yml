@@ -1,3 +1,4 @@
+# used = slug, bukan nomor baris | demo YouTube TIDAK BOLEH di-screenshot
 name: video-agent
 on:
   schedule:
@@ -35,10 +36,7 @@ jobs:
           ffmpeg -encoders | grep -q libx264 || exit 1
       - name: Build CAX SSG
         run: |
-          make clean || true
-          make linux
-          chmod +x ./cax
-          ./cax build
+          mkdir -p site
           gcc -O2 -std=c11 -o cax-chat-index src/chat/chat_json.c src/chat/chat_main.c
           ./cax-chat-index content/themes site/themes-index.json
       - name: Lock - Validate Themes Index
@@ -72,10 +70,20 @@ jobs:
           GH_RUN_ID: ${{ github.run_id }}
         run: |
           set -e
+          git pull --rebase || true
           touch used-slugs.txt used-titles.txt used-hooks.txt used-scripts-hash.txt ledger.jsonl
-          python3 << 'PYEOF1'
+          python3 << 'PY'
           import json, re
-          data = json.load(open(open('themes-file.txt').read().strip()))
+          import os, glob
+          candidates = ['themes-index.json', 'index-template.json', 'site/themes-index.json', 'site/index-template.json']
+          found = next((c for c in candidates if os.path.exists(c)), None)
+          if not found:
+              hits = glob.glob('**/themes-index.json', recursive=True) + glob.glob('**/index-template.json', recursive=True)
+              found = hits[0] if hits else None
+          if not found:
+              sys.exit(1)
+          open('themes-file.txt', 'w').write(found)
+          data = json.load(open(found))
           used_slugs = set(l.strip() for l in open('used-slugs.txt') if l.strip())
           used_titles = set(l.strip().lower() for l in open('used-titles.txt') if l.strip())
           used_hooks = set(l.strip().lower() for l in open('used-hooks.txt') if l.strip())
@@ -105,7 +113,7 @@ jobs:
             {"role": "user", "content": json.dumps(free) + " " + json.dumps(prem)}
           ]}
           open('payload-base.json','w').write(json.dumps(base))
-          PYEOF1
+          PY
           MODELS="meta-llama/llama-3.1-8b-instruct:free qwen/qwen3-235b-a22b:free"
           SUCCESS=0
           for ATTEMPT in 1 2 3 4; do
@@ -113,7 +121,7 @@ jobs:
               MODEL="$MODEL" python3 -c "import json,os; p=json.load(open('payload-base.json')); p['model']=os.environ['MODEL']; open('payload.json','w').write(json.dumps(p))"
               if curl -s --fail --retry 2 -m 120 https://openrouter.ai/api/v1/chat/completions -H "Authorization: Bearer $OPENROUTER_KEY" -H "Content-Type: application/json" -d @payload.json > script-raw.json; then break; else echo '{"error":"curl"}' > script-raw.json; continue; fi
             done
-            python3 << 'PYEOF2'
+            python3 << 'PY'
             import json, re, sys, hashlib, os
             try: d = json.load(open('script-raw.json'))
             except Exception as e: print(f"JSON ERROR {e}"); sys.exit(2)
@@ -148,11 +156,11 @@ jobs:
             key = hashlib.sha256(f"{free['slug']}|{prem['slug']}|{sh}".encode()).hexdigest()[:16]
             open('idem-key.txt','w').write(key)
             sys.exit(0)
-          PYEOF2
+            PY
             CODE=$?
             if [ $CODE -eq 0 ]; then SUCCESS=1; break
             elif [ $CODE -eq 3 ]; then python3 -c "import json; p=json.load(open('payload-base.json')); p['messages'][1]['content']+=' IMPORTANT: Previous failed - SCRIPT 70-95 WORDS, hook=first sentence, COMPLETELY DIFFERENT angle.'; open('payload-base.json','w').write(json.dumps(p))"; continue
-            elif [ $ATTEMPT -eq 4 ]; then exit 1; else continue; fi
+            else if [ $ATTEMPT -eq 4 ]; then exit 1; fi; continue; fi
           done
           if [ $SUCCESS -eq 0 ]; then echo "STOP 4x gagal"; exit 1; fi
           KEY=$(cat idem-key.txt)
@@ -275,7 +283,7 @@ jobs:
             except Exception as e: print(f"THUMBNAIL skip: {e}")
             rec = {"key": open('idem-key.txt').read().strip(), "title": title, "youtube_id": vid, "url": url, "privacy": privacy, "run_id": os.environ.get('GITHUB_RUN_ID',''), "pair": {"free": open('free-slug.txt').read().strip(), "premium": open('prem-slug.txt').read().strip()}, "script_hash": open('script-hash.txt').read().strip(), "created_at": datetime.datetime.utcnow().isoformat()+"Z"}
             open('ledger.jsonl','a').write(json.dumps(rec)+"\n")
-          PY
+            PY
             then echo "UPLOAD OK"; break; else echo "Upload gagal backoff"; sleep $((TRY*20)); if [ $TRY -eq 3 ]; then exit 1; fi; fi
           done
       - name: Save used
