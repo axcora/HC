@@ -676,6 +676,7 @@
             if (Date.now() - lastUserMessageTs < 5000) return;
             panel.classList.remove('open');
             toggle.setAttribute('aria-expanded', 'false');
+            try { localStorage.setItem(STORAGE_KEY_PANEL_OPEN, '0'); } catch (e) {}
             try {
                 var c = parseInt(sessionStorage.getItem(SESSION_KEY_AUTO_CLOSE) || '0', 10);
                 sessionStorage.setItem(SESSION_KEY_AUTO_CLOSE, String(c + 1));
