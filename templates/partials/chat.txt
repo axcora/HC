@@ -1,0 +1,887 @@
+<div id="hc-chat-root"></div>
+<script>
+(function () {
+    'use strict';
+
+    var host = document.getElementById('hc-chat-root');
+    if (!host || host.shadowRoot) return;
+
+    var shadow = host.attachShadow({ mode: 'open' });
+
+    shadow.innerHTML = [
+        '<style>',
+        ':host{all:initial}',
+        '*,*::before,*::after{box-sizing:border-box}',
+        '.hc-btn{position:fixed;bottom:20px;right:20px;width:58px;height:58px;border-radius:50%;background:#D90000;color:#fff;border:2px solid #111;cursor:pointer;z-index:2147483000;box-shadow:4px 4px 0 #111;display:flex;align-items:center;justify-content:center;transition:transform .15s,box-shadow .15s}',
+        '.hc-btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #111}',
+        '.hc-btn svg{width:26px;height:26px;fill:#fff;display:block}',
+        '.hc-btn.hc-pulse{animation:hc-pulse 2s infinite}',
+        '@keyframes hc-pulse{0%{box-shadow:0 0 0 0 rgba(217,0,0,.7),4px 4px 0 #111}70%{box-shadow:0 0 0 12px rgba(217,0,0,0),4px 4px 0 #111}100%{box-shadow:0 0 0 0 rgba(217,0,0,0),4px 4px 0 #111}}',
+        '.hc-panel{position:fixed;bottom:90px;right:20px;width:370px;height:560px;background:#fff;border-radius:0;box-shadow:6px 6px 0 #111;display:none;flex-direction:column;z-index:2147483000;font-family:ui-monospace,monospace;overflow:hidden;border:2px solid #111;contain:content}',
+        '.hc-panel.open{display:flex}',
+        '.hc-head{background:#D90000;color:#fff;padding:14px 16px;font-weight:800;font-size:13px;letter-spacing:.1em;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #111;gap:8px}',
+        '.hc-head-txt{display:flex;flex-direction:column;line-height:1.2;min-width:0}',
+        '.hc-head-txt span{font-size:10px;font-weight:400;letter-spacing:.06em;text-transform:none;opacity:.9;margin-top:2px}',
+        '.hc-close{background:0;border:0;color:#fff;cursor:pointer;padding:2px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:0 0 auto}',
+        '.hc-close svg{width:18px;height:18px;fill:#fff;display:block}',
+        '.hc-body{flex:1;overflow-y:auto;padding:14px;background:#FFFBF8;display:flex;flex-direction:column;gap:10px;scrollbar-width:thin}',
+        '.hc-body::-webkit-scrollbar{width:8px}',
+        '.hc-body::-webkit-scrollbar-thumb{background:#111;border:2px solid #FFFBF8}',
+        '.hc-msg{padding:9px 12px;border-radius:0;max-width:88%;font-size:12px;line-height:1.55;word-wrap:break-word;border:1px solid #111}',
+        '.hc-bot{background:#fff;color:#111;align-self:flex-start;box-shadow:2px 2px 0 #111}',
+        '.hc-user{background:#D90000;color:#fff;align-self:flex-end;border-color:#111;box-shadow:2px 2px 0 #111}',
+        '.hc-msg a{color:#D90000;text-decoration:underline;font-weight:700}',
+        '.hc-user a{color:#fff;text-decoration:underline}',
+        '.hc-msg small{color:#666;font-size:10px;display:block;margin-top:6px;line-height:1.4}',
+        '.hc-msg b{font-weight:800}',
+        '.hc-msg .hc-theme-img{width:100%;height:auto;aspect-ratio:334/251;object-fit:cover;object-position:center;border:1px solid #111;margin-bottom:8px;display:block;background:#f0f0f0}',
+        '.hc-msg .hc-cta{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}',
+        '.hc-msg .hc-cta a{display:inline-block;padding:6px 10px;border:1px solid #111;background:#fff;color:#111;text-decoration:none;font-size:10px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;box-shadow:2px 2px 0 #111;transition:transform .1s,box-shadow .1s}',
+        '.hc-msg .hc-cta a:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 #111}',
+        '.hc-msg .hc-cta a.hc-cta-primary{background:#D90000;color:#fff}',
+        '.hc-msg .hc-cta a.hc-cta-accent{background:#111;color:#fff}',
+        '.hc-msg .hc-divider{height:1px;background:#111;margin:10px 0;opacity:.2}',
+        '.hc-quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}',
+        '.hc-quick button{padding:6px 10px;border:1px solid #111;background:#FFFBF8;color:#111;font-size:10px;font-weight:700;cursor:pointer;font-family:inherit;box-shadow:2px 2px 0 #111;transition:transform .1s,box-shadow .1s}',
+        '.hc-quick button:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 #111;background:#fff}',
+        '.hc-input-wrap{display:flex;padding:10px;gap:8px;background:#fff;border-top:2px solid #111}',
+        '.hc-input{flex:1;padding:10px 12px;border:2px solid #111;border-radius:0;font-size:12px;outline:none;font-family:inherit;background:#FFFBF8;transition:border-color .15s}',
+        '.hc-input:focus{border-color:#D90000;background:#fff}',
+        '.hc-input::placeholder{color:#999}',
+        '.hc-send{padding:10px 16px;background:#D90000;color:#fff;border:2px solid #111;border-radius:0;cursor:pointer;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-family:inherit;transition:transform .1s,box-shadow .1s}',
+        '.hc-send:hover{transform:translate(-1px,-1px);box-shadow:2px 2px 0 #111}',
+        '.hc-send:active{transform:translate(0,0);box-shadow:none}',
+        '</style>',
+        '<button class="hc-btn" id="hc-toggle" type="button" aria-label="Open theme assistant" aria-expanded="false" aria-controls="hc-panel">',
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-3 11H7v-2h10v2zm0-3H7V8h10v2zm0-3H7V5h10v2z"/></svg>',
+        '</button>',
+        '<div class="hc-panel" id="hc-panel" role="dialog" aria-label="Theme assistant" aria-modal="false">',
+        '<div class="hc-head"><div class="hc-head-txt">Theme Assistant<span>Premium &amp; free collections</span></div><button class="hc-close" id="hc-close" type="button" aria-label="Close chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button></div>',
+        '<div class="hc-body" id="hc-body" role="log" aria-live="polite" aria-label="Chat messages"></div>',
+        '<div class="hc-input-wrap"><input class="hc-input" id="hc-input" type="text" aria-label="Ask about themes" placeholder="e.g. free astro theme"><button class="hc-send" id="hc-send" type="button" aria-label="Send message">Send</button></div>',
+        '</div>'
+    ].join('');
+
+    var $ = function (id) { return shadow.getElementById(id); };
+    var panel = $('hc-panel');
+    var body = $('hc-body');
+    var input = $('hc-input');
+    var toggle = $('hc-toggle');
+    var btnSend = $('hc-send');
+    var btnClose = $('hc-close');
+
+    var WORKER_URL = 'https://withered-sound-73b6.hockeycorpmarketing.workers.dev';
+    var FIVERR_URL = 'https://www.fiverr.com/creativitas/create-your-custom-website-and-app';
+    var PREMIUM_URL = '/premium/';
+    var THEMES_URL = '/themes/';
+    var SERVICES_URL = '/services/';
+    var CLOUDINARY_BASE = 'https://res.cloudinary.com/hockeycorp/image/upload/w_334/q_auto:low/f_avif/v1699871939/website%20design/';
+
+    var STORAGE_KEY_LAST_THEME = 'hc_last_viewed_theme';
+    var STORAGE_KEY_LAST_VISIT = 'hc_last_visit_ts';
+    var STORAGE_KEY_PAGE_ENTRY = 'hc_page_entry';
+    var STORAGE_KEY_THEME_VIEWS = 'hc_theme_views';
+    var STORAGE_KEY_INTENT = 'hc_intent_score';
+    var STORAGE_KEY_PANEL_OPEN = 'hc_panel_open';
+    var SESSION_KEY_AUTO_CLOSE = 'hc_auto_close_count';
+    var SESSION_KEY_AUTO_OPENED = 'hc_auto_opened';
+
+    var themes = [];
+    var loaded = false;
+    var loadPromise = null;
+    var initialized = false;
+    var aiLimitUntil = 0;
+    var queryCount = 0;
+    var lastUserMessageTs = 0;
+    var autoCloseTimer = null;
+    var proactiveTimer = null;
+    var greetingShown = false;
+
+    var STOPWORDS = {
+        'themes': 1, 'theme': 1, 'template': 1, 'templates': 1,
+        'website': 1, 'web': 1, 'design': 1, 'web-design': 1,
+        'web-development': 1, 'website-theme': 1, 'website-template': 1,
+        'free': 1, 'premium': 1, 'download': 1, 'stack': 1, 'source': 1,
+        'code': 1, 'open': 1, 'opensource': 1, 'open-source': 1,
+        'for': 1, 'the': 1, 'and': 1, 'with': 1, 'using': 1, 'from': 1,
+        'a': 1, 'an': 1, 'i': 1, 'need': 1, 'want': 1, 'looking': 1,
+        'have': 1, 'do': 1, 'you': 1, 'me': 1, 'my': 1, 'your': 1,
+        'is': 1, 'are': 1, 'any': 1, 'some': 1, 'can': 1, 'get': 1,
+        'please': 1, 'thanks': 1, 'hello': 1, 'hi': 1, 'hey': 1,
+        'good': 1, 'best': 1, 'top': 1, 'recommend': 1, 'suggest': 1,
+        'give': 1, 'show': 1, 'find': 1, 'help': 1, 'like': 1,
+        'new': 1, 'version': 1, 'latest': 1, 'updated': 1,
+        'project': 1, 'projects': 1, 'build': 1, 'building': 1,
+        'make': 1, 'making': 1, 'create': 1, 'creating': 1,
+        'wanted': 1, 'needed': 1,
+        'bro': 1, 'dude': 1, 'man': 1, 'pls': 1, 'plz': 1,
+        'just': 1, 'really': 1, 'very': 1, 'much': 1,
+        'more': 1, 'less': 1, 'about': 1, 'into': 1,
+        'than': 1, 'then': 1, 'what': 1, 'which': 1, 'who': 1,
+        'when': 1, 'where': 1, 'how': 1, 'why': 1,
+        'this': 1, 'that': 1, 'these': 1, 'those': 1,
+        'here': 1, 'there': 1,
+        'full': 1, 'custom': 1, 'complete': 1, 'all': 1, 'one': 1
+    };
+
+    var GENERIC_TAGS = {
+        'themestemplate': 1, 'website themes': 1, 'website template': 1,
+        'themes': 1, 'template': 1, 'templates': 1,
+        'website': 1, 'web': 1, 'design': 1,
+        'blog themes': 1, 'blog template': 1, 'blog': 1,
+        'cms': 1, 'backend': 1, 'frontend': 1,
+        'modern': 1, 'clean': 1, 'simple': 1, 'unique': 1,
+        'free': 1, 'premium': 1, 'download': 1, 'source': 1, 'code': 1,
+        'phpthemes': 1, 'freethemes': 1, 'otherthemes': 1, 'others': 1,
+        'premiumthemes': 1, 'featured': 1, 'featuredpremium': 1,
+        'landing page': 1, 'landingpage': 1, 'company profile': 1,
+        'jamstackthemes': 1, 'starter': 1
+    };
+
+    var KEYWORD_ALIASES = {
+        'sass': 'saas', 'sas': 'saas',
+        'ecom': 'ecommerce', 'e-commerce': 'ecommerce', 'ecommerce': 'ecommerce',
+        'shop': 'ecommerce', 'store': 'ecommerce',
+        'doc': 'docs', 'documentation': 'docs', 'docu': 'docs',
+        'blogs': 'blog',
+        'landing': 'landingpage',
+        'next': 'nextjs', 'next.js': 'nextjs',
+        'nuxtjs': 'nuxt', 'reactjs': 'react', 'vuejs': 'vue', 'astrojs': 'astro',
+        'net': 'dotnet'
+    };
+
+    var STACK_KEYWORDS = {
+        'docusaurus': 'docusaurus',
+        'astro': 'astro', 'starlight': 'starlight',
+        'next': 'nextjs', 'next.js': 'nextjs', 'nextjs': 'nextjs',
+        'nuxt': 'nuxt', 'nuxtjs': 'nuxt',
+        'svelte': 'svelte', 'sveltekit': 'svelte',
+        'react': 'react', 'reactjs': 'react',
+        'vue': 'vue', 'vuejs': 'vue',
+        'angular': 'angular',
+        'blazor': 'blazor',
+        'jekyll': 'jekyll',
+        'eleventy': 'eleventy', '11ty': 'eleventy',
+        'gatsby': 'gatsby',
+        'symfony': 'symfony',
+        'laravel': 'laravel',
+        'django': 'django',
+        'flask': 'flask',
+        'bludit': 'bludit',
+        'pico': 'pico',
+        'python': 'python',
+        'golang': 'golang', 'go': 'golang',
+        'dotnet': 'dotnet', '.net': 'dotnet',
+        'php': 'php',
+        'wordpress': 'wordpress',
+        'ruby': 'ruby',
+        'remix': 'remix',
+        'solid': 'solid',
+        'alpine': 'alpine', 'alpinejs': 'alpine',
+        'ionic': 'ionic',
+        'flutter': 'flutter',
+        'android': 'android',
+        'vite': 'vite'
+    };
+
+    function esc(s) {
+        return String(s)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
+    function safeUrl(u) {
+        if (!u) return '';
+        var s = String(u).trim();
+        if (/^(https?:|\/)/i.test(s)) return s;
+        return '';
+    }
+
+    function buildImageUrl(imagePath) {
+        if (!imagePath) return '';
+        if (/^https?:\/\//i.test(imagePath)) return imagePath;
+        return CLOUDINARY_BASE + imagePath.replace(/^\//, '');
+    }
+
+    function addMsg(html, isUser) {
+        var div = document.createElement('div');
+        div.className = 'hc-msg ' + (isUser ? 'hc-user' : 'hc-bot');
+        div.innerHTML = html;
+        body.appendChild(div);
+        body.scrollTop = body.scrollHeight;
+        return div;
+    }
+
+    function removeMsg(el) {
+        if (el && el.parentNode) el.parentNode.removeChild(el);
+    }
+
+    function fetchThemes() {
+        return fetch('/themes-index.json', { cache: 'no-cache' })
+            .then(function (r) { return r.ok ? r.json() : []; })
+            .then(function (d) { return Array.isArray(d) ? d : []; });
+    }
+
+    function loadThemes() {
+        if (loaded) return Promise.resolve();
+        if (loadPromise) return loadPromise;
+        loadPromise = fetchThemes()
+            .catch(function () { return fetchThemes(); })
+            .then(function (d) { themes = d || []; loaded = true; })
+            .catch(function () { themes = []; loaded = true; });
+        return loadPromise;
+    }
+
+    function score(t, words) {
+        var title = (t.title || '').toLowerCase();
+        var desc = (t.description || '').toLowerCase();
+        var tagsArr = t.tags || [];
+        var tagsLower = tagsArr.join(' ').toLowerCase();
+        var hay = title + ' ' + desc + ' ' + tagsLower;
+
+        var s = 0;
+        var matchedInTitle = 0;
+
+        words.forEach(function (w) {
+            if (w.length <= 2 || STOPWORDS[w]) return;
+            if (hay.indexOf(w) === -1) return;
+
+            if (title.indexOf(w) !== -1) {
+                s += 10;
+                matchedInTitle++;
+            } else {
+                var matchTag = null;
+                for (var i = 0; i < tagsArr.length; i++) {
+                    if (tagsArr[i].toLowerCase().indexOf(w) !== -1) {
+                        matchTag = tagsArr[i].toLowerCase();
+                        break;
+                    }
+                }
+                if (matchTag) {
+                    if (!GENERIC_TAGS[matchTag]) s += 3;
+                } else {
+                    s += 1;
+                }
+            }
+        });
+
+        if (matchedInTitle >= 2) s += 5;
+        return s;
+    }
+
+    function detectStack(q) {
+        var lower = q.toLowerCase();
+        var words = lower.split(/\s+/);
+        for (var i = 0; i < words.length; i++) {
+            var w = words[i].replace(/[^a-z0-9\.\-]/g, '');
+            if (STACK_KEYWORDS[w]) return STACK_KEYWORDS[w];
+        }
+        return null;
+    }
+
+    function rankThemes(words, wantPremium, wantFree, stack) {
+        var MIN_SCORE = 5;
+
+        var ranked = themes
+            .map(function (t) { return { t: t, s: score(t, words) }; })
+            .filter(function (x) { return x.s >= MIN_SCORE; });
+
+        if (stack) {
+            ranked = ranked.filter(function (x) {
+                var t = x.t;
+                var hay = (t.title || '').toLowerCase() + ' ' +
+                          (t.description || '').toLowerCase() + ' ' +
+                          (t.tags || []).join(' ').toLowerCase();
+                return hay.indexOf(stack) !== -1;
+            });
+        }
+
+        if (wantFree && !wantPremium) {
+            ranked = ranked.filter(function (x) { return x.t.is_free === true; });
+        } else if (wantPremium && !wantFree) {
+            ranked = ranked.filter(function (x) { return x.t.is_premium === true; });
+        }
+
+        ranked.sort(function (a, b) { return b.s - a.s; });
+        return ranked;
+    }
+
+    function detectIntent(q) {
+        var lower = q.toLowerCase();
+        var wantFree = /\b(free|gratis|opensource|open-source)\b/.test(lower);
+        var wantPremium = /\b(premium|paid|buy|purchase|pro|commercial)\b/.test(lower);
+        var wantCustom = /\b(custom|hire|build|develop|freelance|service|services|project|consult)\b/.test(lower);
+
+        var intent = 'browse';
+        if (wantCustom) intent = 'custom';
+        else if (wantPremium) intent = 'premium';
+        else if (wantFree) intent = 'free';
+
+        return { wantFree: wantFree, wantPremium: wantPremium, wantCustom: wantCustom, intent: intent };
+    }
+
+    function themeCard(t) {
+        var badge = t.is_premium ? '💎 Premium' : '🆓 Free';
+        var price = t.price && parseFloat(t.price) > 0 ? ' — $' + t.price : '';
+
+        var html = '';
+
+        var imgUrl = buildImageUrl(t.image);
+        if (imgUrl) {
+            html += '<img src="' + esc(imgUrl) + '" alt="' + esc(t.title) + '" class="hc-theme-img" width="334" height="251" decoding="async" loading="lazy">';
+        }
+
+        html += '<b>' + esc(t.title) + '</b> (' + badge + price + ')';
+        if (t.description) html += '<br><small>' + esc(String(t.description).slice(0, 140)) + '</small>';
+
+        html += '<div class="hc-cta">';
+        var url = safeUrl(t.url);
+        if (url) {
+            html += '<a href="' + esc(url) + '" class="hc-cta-primary">View theme →</a>';
+        }
+        var demo = safeUrl(t.demo);
+        if (demo) {
+            html += '<a href="' + esc(demo) + '" target="_blank" rel="noopener">Live demo</a>';
+        }
+        if (t.is_free) {
+            html += '<a href="' + esc(PREMIUM_URL) + '">See premium version</a>';
+        }
+        html += '</div>';
+        return html;
+    }
+
+    function renderUpsell(intent) {
+        var html = '<div class="hc-divider"></div>';
+
+        if (intent === 'free') {
+            html += '<b>💎 Want more power?</b><br>';
+            html += '<small>Premium themes include <b>lifetime updates</b>, priority support, and production-ready features — one-time payment, no subscriptions.</small>';
+            html += '<div class="hc-cta">';
+            html += '<a href="' + esc(PREMIUM_URL) + '" class="hc-cta-primary">Browse premium →</a>';
+            html += '<a href="' + esc(FIVERR_URL) + '" target="_blank" rel="noopener" class="hc-cta-accent">Hire custom build →</a>';
+            html += '</div>';
+        } else if (intent === 'premium') {
+            html += '<b>🚀 Need something custom?</b><br>';
+            html += '<small>Our team builds headless commerce, booking systems, SSG, and AI automation — escrow protected on Fiverr, full ownership, no lock-in.</small>';
+            html += '<div class="hc-cta">';
+            html += '<a href="' + esc(FIVERR_URL) + '" target="_blank" rel="noopener" class="hc-cta-primary">Hire on Fiverr →</a>';
+            html += '<a href="' + esc(SERVICES_URL) + '">Learn about services</a>';
+            html += '</div>';
+        } else if (intent === 'custom') {
+            html += '<b>🚀 Let\'s build it</b><br>';
+            html += '<small>Book a custom build on Fiverr — escrow protected. Or explore our full service catalog first.</small>';
+            html += '<div class="hc-cta">';
+            html += '<a href="' + esc(FIVERR_URL) + '" target="_blank" rel="noopener" class="hc-cta-primary">Order on Fiverr →</a>';
+            html += '<a href="' + esc(SERVICES_URL) + '">View services</a>';
+            html += '</div>';
+        } else {
+            html += '<b>💎 Upgrade or go custom</b><br>';
+            html += '<small>Premium themes come with lifetime updates. Need a fully custom build? We\'re on Fiverr with escrow protection.</small>';
+            html += '<div class="hc-cta">';
+            html += '<a href="' + esc(PREMIUM_URL) + '" class="hc-cta-primary">Premium themes →</a>';
+            html += '<a href="' + esc(FIVERR_URL) + '" target="_blank" rel="noopener">Hire on Fiverr →</a>';
+            html += '</div>';
+        }
+        return html;
+    }
+
+    function renderFollowUp(intent) {
+        var questions = intent === 'custom'
+            ? ['What are you building?', 'Do you need booking, commerce, or docs?', 'What\'s your timeline?']
+            : ['What project is this for?', 'Free or premium budget?', 'Do you need custom work too?'];
+        var html = '<div class="hc-quick">';
+        questions.forEach(function (q) {
+            html += '<button type="button" data-hc-quick="' + esc(q) + '">' + esc(q) + '</button>';
+        });
+        html += '</div>';
+        return html;
+    }
+
+    function parseQuery(query) {
+        var q = query.toLowerCase();
+        var words = q.split(/\s+/).filter(function (w) { return w.length > 2; });
+
+        var normalized = words.map(function (w) {
+            var clean = w.replace(/[^a-z0-9\-\.]/g, '');
+            return KEYWORD_ALIASES[clean] || clean;
+        });
+
+        var intentData = detectIntent(q);
+        return {
+            words: normalized,
+            keywords: normalized.filter(function (w) { return !STOPWORDS[w]; }),
+            wantFree: intentData.wantFree,
+            wantPremium: intentData.wantPremium,
+            wantCustom: intentData.wantCustom,
+            intent: intentData.intent
+        };
+    }
+
+    function renderResults(query) {
+        var p = parseQuery(query);
+        var stack = detectStack(query);
+
+        if (p.intent === 'custom' && !p.keywords.length) {
+            addMsg('Got it — you\'re looking for a custom build. 🚀<br><br>Our team handles headless commerce, booking systems, SSG, and AI automation — escrow protected on Fiverr, with full source ownership and no lock-in.' + renderUpsell('custom'), false);
+            return [];
+        }
+
+        if (!p.keywords.length && !stack) {
+            addMsg('Tell me a bit more — which tech or category are you after? For example: <b>astro</b>, <b>next</b>, <b>docusaurus</b>, <b>docs</b>, or <b>commerce</b>.', false);
+            return null;
+        }
+
+        var ranked = rankThemes(p.keywords, p.wantPremium, p.wantFree, stack);
+
+        if (!ranked.length) {
+            addMsg('No exact match — but here\'s what I can do for you:' + renderUpsell(p.intent === 'custom' ? 'custom' : 'browse'), false);
+            return [];
+        }
+
+        var top = ranked.slice(0, 4).map(function (x) { return x.t; });
+        var out = 'Found ' + ranked.length + ' matching theme' + (ranked.length > 1 ? 's' : '') + ':<br><br>';
+        top.forEach(function (t) { out += themeCard(t) + '<br><br>'; });
+
+        if (ranked.length > top.length) {
+            out += '<small>Showing ' + top.length + ' of ' + ranked.length + '. Tell me more (tech stack, project type) to narrow down.</small>';
+        }
+
+        addMsg(out, false);
+        addMsg(renderUpsell(p.intent), false);
+
+        return top;
+    }
+
+    function askAI(query, top, intent) {
+        var thinkingEl = addMsg('<small>Thinking...</small>', false);
+        var controller = ('AbortController' in window) ? new AbortController() : null;
+        var timeoutId = controller ? setTimeout(function () { controller.abort(); }, 15000) : null;
+
+        var payload = {
+            question: query,
+            context: top.map(function (t) {
+                return {
+                    title: t.title,
+                    description: t.description,
+                    url: t.url,
+                    is_premium: t.is_premium,
+                    is_free: t.is_free,
+                    price: t.price
+                };
+            }),
+            intent: intent,
+            fiverr_url: FIVERR_URL,
+            premium_url: PREMIUM_URL,
+            services_url: SERVICES_URL,
+            themes_url: THEMES_URL
+        };
+
+        fetch(WORKER_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+            signal: controller ? controller.signal : undefined
+        })
+        .then(function (r) {
+            if (timeoutId) clearTimeout(timeoutId);
+            if (r.status === 429) {
+                aiLimitUntil = Date.now() + 5 * 60 * 1000;
+                return null;
+            }
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            return r.json();
+        })
+        .then(function (data) {
+            removeMsg(thinkingEl);
+            if (data && data.answer) {
+                addMsg('<b>Assistant:</b> ' + esc(data.answer), false);
+                addMsg(renderFollowUp(intent), false);
+            } else if (aiLimitUntil > Date.now()) {
+                addMsg('<small>💡 AI limit reached for now — search results above are live. Ask me anything else!</small>', false);
+            }
+        })
+        .catch(function (err) {
+            if (timeoutId) clearTimeout(timeoutId);
+            console.warn('[askAI] failed:', err);
+            removeMsg(thinkingEl);
+            addMsg('<small>⚠️ AI unavailable right now — but theme results above are live. Want me to help you pick?</small>', false);
+        });
+    }
+
+    function answer(query) {
+        if (!loaded) {
+            var waitEl = addMsg('<small>Loading theme catalog...</small>', false);
+            loadThemes().then(function () {
+                removeMsg(waitEl);
+                answer(query);
+            });
+            return;
+        }
+
+        if (!themes.length) {
+            addMsg('Theme catalog is temporarily unavailable. In the meantime, you can browse all themes at <a href="' + esc(THEMES_URL) + '">/themes/</a> or hire us directly on <a href="' + esc(FIVERR_URL) + '" target="_blank" rel="noopener">Fiverr</a>.', false);
+            return;
+        }
+
+        queryCount++;
+
+        if (aiLimitUntil > Date.now()) {
+            renderResults(query);
+            return;
+        }
+
+        var p = parseQuery(query);
+        var top = renderResults(query);
+        if (top === null) return;
+        if (top.length === 0) {
+            askAI(query, [], p.intent);
+            return;
+        }
+
+        askAI(query, top, p.intent);
+    }
+
+    function send() {
+        var q = input.value.trim();
+        if (!q) return;
+        lastUserMessageTs = Date.now();
+        addMsg(esc(q), true);
+        input.value = '';
+        setTimeout(function () { answer(q); }, 0);
+    }
+
+    function detectCurrentTheme() {
+        var path = window.location.pathname;
+        if (path.indexOf('/themes/') !== 0) return null;
+        var parts = path.split('/').filter(Boolean);
+        if (parts.length < 3) return null;
+        return { slug: parts[parts.length - 1], path: path };
+    }
+
+    function saveLastTheme(theme) {
+        if (!theme) return;
+        try {
+            localStorage.setItem(STORAGE_KEY_LAST_THEME, JSON.stringify({
+                slug: theme.slug,
+                path: theme.path,
+                ts: Date.now()
+            }));
+        } catch (e) {}
+    }
+
+    function getLastTheme() {
+        try {
+            var raw = localStorage.getItem(STORAGE_KEY_LAST_THEME);
+            if (!raw) return null;
+            return JSON.parse(raw);
+        } catch (e) { return null; }
+    }
+
+    function findThemeBySlug(slug) {
+        if (!slug || !themes.length) return null;
+        var s = String(slug).toLowerCase();
+        for (var i = 0; i < themes.length; i++) {
+            if (String(themes[i].slug).toLowerCase() === s) return themes[i];
+        }
+        return null;
+    }
+
+    function formatThemeName(slug) {
+        if (!slug) return '';
+        return slug.replace(/-/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+    }
+
+    function trackPageEntry() {
+        try {
+            var path = window.location.pathname;
+            var now = Date.now();
+            var prev = localStorage.getItem(STORAGE_KEY_PAGE_ENTRY);
+
+            if (prev) {
+                var p = JSON.parse(prev);
+                var duration = Math.floor((now - p.ts) / 1000);
+                if (duration > 0 && duration < 1800) {
+                    addDurationScore(duration);
+                }
+            }
+
+            localStorage.setItem(STORAGE_KEY_PAGE_ENTRY, JSON.stringify({
+                path: path,
+                ts: now
+            }));
+
+            if (path.indexOf('/themes/') === 0) {
+                var parts = path.split('/').filter(Boolean);
+                if (parts.length >= 3) {
+                    var slug = parts[parts.length - 1];
+                    var views = {};
+                    try { views = JSON.parse(localStorage.getItem(STORAGE_KEY_THEME_VIEWS) || '{}'); } catch (e) {}
+                    views[slug] = (views[slug] || 0) + 1;
+                    localStorage.setItem(STORAGE_KEY_THEME_VIEWS, JSON.stringify(views));
+                }
+            }
+        } catch (e) {}
+    }
+
+    function addDurationScore(seconds) {
+        var bonus = 0;
+        if (seconds >= 90) bonus = 30;
+        else if (seconds >= 45) bonus = 20;
+        else if (seconds >= 20) bonus = 10;
+        else return;
+
+        var score = 0;
+        try { score = parseInt(localStorage.getItem(STORAGE_KEY_INTENT) || '0', 10); } catch (e) {}
+        score += bonus;
+        if (score > 100) score = 100;
+        try { localStorage.setItem(STORAGE_KEY_INTENT, String(score)); } catch (e) {}
+    }
+
+    function calculateIntentScore() {
+        var score = 0;
+
+        try {
+            var lastVisit = parseInt(localStorage.getItem(STORAGE_KEY_LAST_VISIT) || '0', 10);
+            if (lastVisit && (Date.now() - lastVisit) > 7 * 24 * 60 * 60 * 1000) {
+                localStorage.setItem(STORAGE_KEY_INTENT, '0');
+            }
+        } catch (e) {}
+
+        try { score += parseInt(localStorage.getItem(STORAGE_KEY_INTENT) || '0', 10); } catch (e) {}
+
+        try {
+            var last = JSON.parse(localStorage.getItem(STORAGE_KEY_LAST_THEME) || 'null');
+            if (last && (Date.now() - last.ts) < 7 * 24 * 60 * 60 * 1000) score += 15;
+        } catch (e) {}
+
+        try {
+            var views = JSON.parse(localStorage.getItem(STORAGE_KEY_THEME_VIEWS) || '{}');
+            var current = detectCurrentTheme();
+            if (current && views[current.slug] > 1) score += 20;
+        } catch (e) {}
+
+        if (window.location.pathname.indexOf('/premium/') === 0) score += 10;
+
+        if (score > 100) score = 100;
+        return score;
+    }
+
+    function scheduleAutoClose(ms) {
+        if (autoCloseTimer) clearTimeout(autoCloseTimer);
+        autoCloseTimer = setTimeout(function () {
+            if (!panel.classList.contains('open')) return;
+            if (input.value.trim().length > 0) return;
+            if (Date.now() - lastUserMessageTs < 5000) return;
+            panel.classList.remove('open');
+            toggle.setAttribute('aria-expanded', 'false');
+            try {
+                var c = parseInt(sessionStorage.getItem(SESSION_KEY_AUTO_CLOSE) || '0', 10);
+                sessionStorage.setItem(SESSION_KEY_AUTO_CLOSE, String(c + 1));
+            } catch (e) {}
+        }, ms);
+    }
+
+    function proactiveGreeting(force) {
+        if (greetingShown) return 12000;
+        if (!themes.length) return 12000;
+
+        try {
+            var closed = parseInt(sessionStorage.getItem(SESSION_KEY_AUTO_CLOSE) || '0', 10);
+            if (!force && closed >= 2) return 12000;
+        } catch (e) {}
+
+        greetingShown = true;
+
+        var current = detectCurrentTheme();
+        if (current) saveLastTheme(current);
+
+        var score = calculateIntentScore();
+        var msg = '';
+        var autoCloseMs = 12000;
+
+        if (current && themes.length) {
+            var t = findThemeBySlug(current.slug);
+            if (t) {
+                var title = t.title || formatThemeName(current.slug);
+                var isFree = t.is_free === true;
+                var isPremium = t.is_premium === true;
+
+                if (isFree) {
+                    msg = 'Hey 👋 I see you\'re checking out <b>' + esc(title) + '</b>, a free theme.' +
+                          '<br><br>Want to see what the premium version adds — lifetime updates, priority support, and production-ready features?' +
+                          '<div class="hc-quick">' +
+                          '<button type="button" data-hc-quick="Show me the premium version of ' + esc(title) + '">See premium version</button>' +
+                          '<button type="button" data-hc-quick="Tell me more about ' + esc(title) + '">Tell me more</button>' +
+                          '<button type="button" data-hc-quick="What are alternatives to ' + esc(title) + '?">See alternatives</button>' +
+                          '</div>';
+                } else if (isPremium && score >= 50) {
+                    msg = 'Hey 👋 <b>' + esc(title) + '</b> is a solid pick.' +
+                          '<br><br>Want a quick comparison with similar themes, or help deciding if it fits your stack?' +
+                          '<div class="hc-quick">' +
+                          '<button type="button" data-hc-quick="Tell me more about ' + esc(title) + '">Tell me more</button>' +
+                          '<button type="button" data-hc-quick="What are alternatives to ' + esc(title) + '?">See alternatives</button>' +
+                          '<button type="button" data-hc-quick="Is ' + esc(title) + ' good for my project?">Good for my project?</button>' +
+                          '</div>';
+                } else {
+                    msg = 'Hey 👋 I see you\'re checking out <b>' + esc(title) + '</b>.' +
+                          '<br><br>Want a quick comparison with similar themes, or help deciding if it fits your stack?' +
+                          '<div class="hc-quick">' +
+                          '<button type="button" data-hc-quick="Tell me more about ' + esc(title) + '">Tell me more</button>' +
+                          '<button type="button" data-hc-quick="What are alternatives to ' + esc(title) + '?">See alternatives</button>' +
+                          '</div>';
+                }
+            }
+        }
+
+        if (!msg && score >= 40) {
+            try {
+                var last = getLastTheme();
+                if (last && (Date.now() - last.ts) < 7 * 24 * 60 * 60 * 1000) {
+                    var name = formatThemeName(last.slug);
+                    msg = 'Welcome back 👋 Last time you were looking at <b>' + esc(name) + '</b>.' +
+                          '<br><br>Still considering it, or want to see something else?' +
+                          '<div class="hc-quick">' +
+                          '<button type="button" data-hc-quick="Yes, still interested in ' + esc(name) + '">Still interested</button>' +
+                          '<button type="button" data-hc-quick="Show me alternatives to ' + esc(name) + '">Show alternatives</button>' +
+                          '<button type="button" data-hc-quick="Not now">Not now</button>' +
+                          '</div>';
+                    autoCloseMs = 15000;
+                }
+            } catch (e) {}
+        }
+
+        if (!msg) {
+            msg = 'Hey 👋 Looking for a theme? Tell me your stack (Astro, Next.js, SvelteKit, Blazor…) and project type (docs, SaaS, blog, commerce) — I\'ll match the right one.' +
+                  '<div class="hc-quick">' +
+                  '<button type="button" data-hc-quick="free astro blog theme">Free Astro blog</button>' +
+                  '<button type="button" data-hc-quick="premium next.js saas theme">Premium Next.js SaaS</button>' +
+                  '<button type="button" data-hc-quick="I need a custom build">Custom build</button>' +
+                  '</div>';
+            autoCloseMs = 15000;
+        }
+
+        addMsg(msg, false);
+
+        try {
+            localStorage.setItem(STORAGE_KEY_LAST_VISIT, String(Date.now()));
+        } catch (e) {}
+
+        return autoCloseMs;
+    }
+
+    function openPanel() {
+        if (panel.classList.contains('open')) return;
+
+        try {
+            var closed = parseInt(sessionStorage.getItem(SESSION_KEY_AUTO_CLOSE) || '0', 10);
+            if (closed >= 2) return;
+        } catch (e) {}
+
+        if (!initialized) initChat();
+
+        loadThemes().then(function () {
+            var autoCloseMs = 12000;
+
+            if (!body.children.length) {
+                autoCloseMs = proactiveGreeting(false);
+            }
+
+            panel.classList.add('open');
+            toggle.setAttribute('aria-expanded', 'true');
+            try { localStorage.setItem(STORAGE_KEY_PANEL_OPEN, '1'); } catch (e) {}
+
+            scheduleAutoClose(autoCloseMs);
+        });
+    }
+
+    function closePanel() {
+        panel.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.classList.remove('hc-pulse');
+        try { localStorage.setItem(STORAGE_KEY_PANEL_OPEN, '0'); } catch (e) {}
+        try { sessionStorage.setItem(SESSION_KEY_AUTO_OPENED, '1'); } catch (e) {}
+    }
+
+    function startProactiveTimer() {
+        if (proactiveTimer) clearTimeout(proactiveTimer);
+
+        try {
+            if (sessionStorage.getItem(SESSION_KEY_AUTO_OPENED) === '1') return;
+        } catch (e) {}
+
+        var path = window.location.pathname;
+        var isThemeDetail = /^\/themes\/[^\/]+\/[^\/]+\/?$/.test(path);
+        var delay = isThemeDetail ? 12000 : 15000;
+
+        proactiveTimer = setTimeout(function () {
+            if (panel.classList.contains('open')) return;
+            try { sessionStorage.setItem(SESSION_KEY_AUTO_OPENED, '1'); } catch (e) {}
+            openPanel();
+        }, delay);
+    }
+
+    function initChat() {
+        if (initialized) return;
+        initialized = true;
+
+        trackPageEntry();
+        var current = detectCurrentTheme();
+        if (current) saveLastTheme(current);
+
+        loadThemes();
+
+        btnSend.addEventListener('click', send);
+        input.addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') send();
+        });
+        btnClose.addEventListener('click', function () {
+            closePanel();
+        });
+    }
+
+    body.addEventListener('click', function (e) {
+        var btn = e.target.closest('button[data-hc-quick]');
+        if (btn) {
+            input.value = btn.getAttribute('data-hc-quick');
+            send();
+            return;
+        }
+        var a = e.target.closest('a');
+        if (a && a.href && (a.href.indexOf('/premium/') !== -1 || a.href.indexOf('gumroad.com') !== -1)) {
+            try { localStorage.setItem(STORAGE_KEY_INTENT, '0'); } catch (err) {}
+        }
+    });
+
+    toggle.addEventListener('click', function () {
+        var isOpen = panel.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        toggle.classList.remove('hc-pulse');
+
+        if (isOpen) {
+            try { localStorage.setItem(STORAGE_KEY_PANEL_OPEN, '1'); } catch (e) {}
+            if (!initialized) initChat();
+            loadThemes().then(function () {
+                if (!body.children.length) proactiveGreeting(true);
+                scheduleAutoClose(15000);
+            });
+        } else {
+            try { localStorage.setItem(STORAGE_KEY_PANEL_OPEN, '0'); } catch (e) {}
+            try { sessionStorage.setItem(SESSION_KEY_AUTO_OPENED, '1'); } catch (e) {}
+        }
+    });
+
+    (function () {
+        try {
+            if (localStorage.getItem(STORAGE_KEY_PANEL_OPEN) === '1') {
+                openPanel();
+            } else {
+                startProactiveTimer();
+            }
+        } catch (e) {
+            startProactiveTimer();
+        }
+    })();
+})();
+</script>
