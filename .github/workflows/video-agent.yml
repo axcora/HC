@@ -35,9 +35,41 @@ jobs:
           ffmpeg -encoders | grep -q libx264 || { echo "FATAL: libx264 tidak ada"; exit 1; }
       - name: Lock - Validate Themes Index
         run: |
+          # AUTO-DETECT: site/ itu folder HASIL BUILD, bukan source. Di Actions, site/ belum ada.
+          # Cari file source-nya: themes-index.json / index-template.json di root / content / src / data
+          ls -la
+          echo "--- cari file themes ---"
+          find . -maxdepth 3 -name "*themes-index.json" -o -name "*index-template.json" | head -20
           python3 << 'PY'
-          import json, sys
-          data = json.load(open('site/themes-index.json'))
+          import json, sys, os, glob
+          # Urutan cari: source dulu, baru hasil build
+          candidates = [
+            'themes-index.json',
+            'index-template.json',
+            'content/themes-index.json',
+            'content/index-template.json',
+            'src/themes-index.json',
+            'src/index-template.json',
+            '_data/themes-index.json',
+            'data/themes-index.json',
+            'site/themes-index.json',
+            'site/index-template.json',
+          ]
+          # + auto find apapun yang namanya *themes-index.json / *index-template.json
+          for f in glob.glob('**/*themes-index.json', recursive=True) + glob.glob('**/*index-template.json', recursive=True):
+              if f not in candidates and 'node_modules' not in f and '.git/' not in f:
+                  candidates.append(f)
+          found = None
+          for c in candidates:
+              if os.path.exists(c):
+                  found = c; break
+          if not found:
+              print("FATAL: themes-index / index-template tidak ketemu. Candidates:", candidates)
+              print("Isi repo:"); os.system("find . -maxdepth 3 -type f | head -50")
+              sys.exit(1)
+          print(f"THEMES FILE: {found}")
+          open('themes-file.txt','w').write(found)
+          data = json.load(open(found))
           assert isinstance(data, list), "themes-index.json harus JSON array"
           ALLOWED = {"title","slug","url","image","demo","description","price","is_free","is_premium","tags"}
           for i, o in enumerate(data):
@@ -59,7 +91,7 @@ jobs:
           touch used-slugs.txt used-titles.txt used-hooks.txt used-scripts-hash.txt ledger.jsonl
           python3 << 'PY'
           import json, re
-          data = json.load(open('site/themes-index.json'))
+          data = json.load(open(open('themes-file.txt').read().strip()))
           used_slugs = set(l.strip() for l in open('used-slugs.txt') if l.strip())
           used_titles = set(l.strip().lower() for l in open('used-titles.txt') if l.strip())
           used_hooks = set(l.strip().lower() for l in open('used-hooks.txt') if l.strip())
@@ -123,14 +155,11 @@ jobs:
             for k in ['HOOK','SCRIPT','TITLE','CAPTION','DESCRIPTION','HASHTAG','CTA']: open(k.lower()+'.txt','w').write(vals[k])
             open('speak.txt','w').write(vals['SCRIPT']); open('title.txt','w').write(vals['TITLE']); open('script-hash.txt','w').write(sh)
             # NAMA FILE ANTI-DUPLIKAT: slug-free + slug-prem + run_id + hash-script (8 char)
-            # slug dari themes-index.json sudah unik, run_id unik per run GitHub, hash unik per konten.
-            # TIDAK pakai TITLE lagi: title bisa sama/duplikat, panjang, ada karakter liar.
             run_id = os.environ.get('GH_RUN_ID','0')
             fname = f"{free['slug']}-{prem['slug']}-{run_id}-{sh[:8]}"
             fname = re.sub(r'[^a-z0-9-]+','-', fname.lower()).strip('-')
             assert fname and len(fname) <= 120, "nama file tidak valid"
             open('video-name.txt','w').write(fname)
-            open('video-name-debug.txt','w').write(f"free={free['slug']} prem={prem['slug']} run={run_id} hash={sh[:8]} -> {fname}")
             free = json.load(open('theme-free.json')); prem = json.load(open('theme-prem.json'))
             open('link.txt','w').write("https://www.hockeycomputindo.com" + prem.get('url',''))
             img = prem.get('image') or free.get('image') or ''
@@ -226,10 +255,6 @@ jobs:
           ffmpeg -i "$VF" -af silencedetect=noise=-35dB:d=5 -f null - 2> silence.log; if grep -q "silence_start: 0" silence.log && ! grep -q "silence_end" silence.log; then echo "QC FAIL silent"; exit 1; fi
           echo "QC PASS"
       - name: Auto Upload GitHub
-        # Upload video ke GitHub repo juga, kayak workflow awal lu.
-        # File masuk ke videos/<nama-file-unik>.mp4, di-commit + push otomatis.
-        # Nama file sudah anti-duplikat (slug-free + slug-prem + run_id + hash), jadi tidak pernah nimpa file lama.
-        # Artifact tetap ada, tapi ini yang permanen di repo.
         run: |
           set -e
           if [ -f skip.txt ]; then exit 0; fi
