@@ -16,9 +16,9 @@ tags:
  - web development
  - gatbsy js
 layout: template-detil.cax
-date: 2026-12-02
+date: 2026-12-12
 updated: 
 ---
 
-<p>Free and open source code gatsby js themes template with cuteblog project.</p><p>Develop your website and blog using React technology, with Gatsby JS.</p><div class=tiptap__raw><div><div style=left: 0; width: 100%; height: 0; position: relative; padding-bottom: 56.25%;><iframe src=//cdn.iframe.ly/api/iframe?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DWJk0aXGN39w&amp;key=31708e31359468f73bc5b03e9dcab7da style=top: 0; left: 0; width: 100%; height: 100%; position: absolute; border: 0; allowfullscreen= scrolling=no allow=accelerometer *; clipboard-write *; encrypted-media *; gyroscope *; picture-in-picture *; web-share *;></iframe></div></div></div><p>Cuteblog is designed very uniquely and attractively, making it easy for you to build a cute site with a cute blog project.</p><figure><img src=https://public-files.gumroad.com/n5y4atgpil0wjsc0a8ca2lkler9u><p class=figcaption></p></figure><p>With blog list page, and blog detail page information, Include cover post article image.</p><p>Download now , and develope your website blog with cute blog gatsby project.</p>
+<p>Free and open source code gatsby js themes template with cuteblog project.</p><p>Develop your website and blog using React technology, with Gatsby JS.</p><div class=tiptap__raw><div><div style=left: 0; width: 100%; height: 0; position: relative; padding-bottom: 56.25%;><iframe src=https://www.youtube-nocookie.com/embed/WJk0aXGN39w style=top: 0; left: 0; width: 100%; height: 100%; position: absolute; border: 0; allowfullscreen= scrolling=no allow=accelerometer *; clipboard-write *; encrypted-media *; gyroscope *; picture-in-picture *; web-share *;></iframe></div></div></div><p>Cuteblog is designed very uniquely and attractively, making it easy for you to build a cute site with a cute blog project.</p><figure><img src=https://public-files.gumroad.com/n5y4atgpil0wjsc0a8ca2lkler9u><p class=figcaption></p></figure><p>With blog list page, and blog detail page information, Include cover post article image.</p><p>Download now , and develope your website blog with cute blog gatsby project.</p>
 

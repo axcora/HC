@@ -16,11 +16,11 @@ tags:
  - web design
  - astro
 layout: template-detil.cax
-date: 2026-12-02
+date: 2026-12-12
 updated: 
 ---
 
-<p>Develope your landing page documentation website with docuna by starlight astro js.</p><div class=tiptap__raw data-title=Astro js starlight themes template docuna documentation data-url=https://www.youtube.com/watch?v=k8AxlBoNSiE data-thumbnail=https://i.ytimg.com/vi/k8AxlBoNSiE/fhddefault.jpg><div><div style=left: 0; width: 100%; height: 0; position: relative; padding-bottom: 56.25%;><iframe src=https://iframely.net/api/iframe?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3Dk8AxlBoNSiE&amp;key=31708e31359468f73bc5b03e9dcab7da style=top: 0; left: 0; width: 100%; height: 100%; position: absolute; border: 0; allowfullscreen= allow=accelerometer *; clipboard-write *; encrypted-media *; gyroscope *; picture-in-picture *; web-share *; fullscreen *;></iframe></div></div></div><p><br></p><p><strong>Docuna — Astro Starlight Documentation Theme</strong></p><p>Build your documentation website with Docuna, a theme built on Astro JS and Starlight.</p><p>Docuna gives you a landing page and a documentation site in one project — so you do not need to choose between presenting your product and hosting your docs.</p><p><strong>What you get</strong></p><ul>
+<p>Develope your landing page documentation website with docuna by starlight astro js.</p><div class=tiptap__raw data-title=Astro js starlight themes template docuna documentation data-url=https://www.youtube.com/watch?v=k8AxlBoNSiE data-thumbnail=https://i.ytimg.com/vi/k8AxlBoNSiE/fhddefault.jpg><div><div style=left: 0; width: 100%; height: 0; position: relative; padding-bottom: 56.25%;><iframe src=https://www.youtube-nocookie.com/embed/k8AxlBoNSiE style=top: 0; left: 0; width: 100%; height: 100%; position: absolute; border: 0; allowfullscreen= allow=accelerometer *; clipboard-write *; encrypted-media *; gyroscope *; picture-in-picture *; web-share *; fullscreen *;></iframe></div></div></div><p><br></p><p><strong>Docuna — Astro Starlight Documentation Theme</strong></p><p>Build your documentation website with Docuna, a theme built on Astro JS and Starlight.</p><p>Docuna gives you a landing page and a documentation site in one project — so you do not need to choose between presenting your product and hosting your docs.</p><p><strong>What you get</strong></p><ul>
 <li>Landing page + documentation in one project. No need to maintain two separate sites.</li>
 <li>Starlight documentation layout. Sidebar navigation, search, and dark mode out of the box.</li>
 <li>JSON-driven UI. Update the navbar, footer, and landing sections without touching component code.</li>

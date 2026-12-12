@@ -16,9 +16,9 @@ tags:
  - website template
  - mobile app design
 layout: template-detil.cax
-date: 2026-12-02
+date: 2026-12-12
 updated: 
 ---
 
-<p>If you need to build modern website and mobile app , so use piconic website themes template is the best solutions.</p><p>Develope with markdown and work on PHP lang, make easy for you to upload on PHP hosting, like cpanel, plesk, and others.  Pico Piconic flatfile cms with markdown and YAML files for work, so you can easy to update and manage your site.</p><div class=tiptap__raw><div><div style=left: 0; width: 100%; height: 0; position: relative; padding-bottom: 56.25%;><iframe src=//cdn.iframe.ly/api/iframe?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DEMjBMnQktIo&amp;key=31708e31359468f73bc5b03e9dcab7da style=top: 0; left: 0; width: 100%; height: 100%; position: absolute; border: 0; allowfullscreen= scrolling=no allow=accelerometer *; clipboard-write *; encrypted-media *; gyroscope *; picture-in-picture *; web-share *;></iframe></div></div></div><p>Not just built a website , but you can develope android app to with use this project, download this free source code project and built your webiste and mobile app UI with piconic now !!</p>
+<p>If you need to build modern website and mobile app , so use piconic website themes template is the best solutions.</p><p>Develope with markdown and work on PHP lang, make easy for you to upload on PHP hosting, like cpanel, plesk, and others.  Pico Piconic flatfile cms with markdown and YAML files for work, so you can easy to update and manage your site.</p><div class=tiptap__raw><div><div style=left: 0; width: 100%; height: 0; position: relative; padding-bottom: 56.25%;><iframe src=https://www.youtube-nocookie.com/embed/EMjBMnQktIo style=top: 0; left: 0; width: 100%; height: 100%; position: absolute; border: 0; allowfullscreen= scrolling=no allow=accelerometer *; clipboard-write *; encrypted-media *; gyroscope *; picture-in-picture *; web-share *;></iframe></div></div></div><p>Not just built a website , but you can develope android app to with use this project, download this free source code project and built your webiste and mobile app UI with piconic now !!</p>
 

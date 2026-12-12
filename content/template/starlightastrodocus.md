@@ -16,11 +16,11 @@ tags:
  - astro
  - astrojs
 layout: template-detil.cax
-date: 2026-12-02
+date: 2026-12-12
 updated: 
 ---
 
-<p>Develope your documentation website project with modern static site generator - Starlight by Astro JS .</p><div class=tiptap__raw data-title=Astro Starlight Documentation Template with Blog &amp; Landing Page (Astro Docus) data-url=https://www.youtube.com/watch?v=waPBf5oGyOM data-thumbnail=https://i.ytimg.com/vi/waPBf5oGyOM/maxresdefault.jpg><div><div style=left: 0; width: 100%; height: 0; position: relative; padding-bottom: 56.25%;><iframe src=https://iframely.net/api/iframe?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DwaPBf5oGyOM&amp;key=31708e31359468f73bc5b03e9dcab7da style=top: 0; left: 0; width: 100%; height: 100%; position: absolute; border: 0; allowfullscreen= allow=accelerometer *; clipboard-write *; encrypted-media *; gyroscope *; picture-in-picture *; web-share *; fullscreen *;></iframe></div></div></div><p><br></p><p>Astro Docus — Premium Documentation Template for Astro + Starlight</p><p>Build a complete documentation website with blog, landing page, and pricing — all in one Astro project. No database. No monthly fees. Just files in, files out.</p><hr><h2>Why Astro Docus</h2><p>Most documentation sites are either too plain, too slow, or too expensive to maintain. Astro Docus solves all three:</p><ul>
+<p>Develope your documentation website project with modern static site generator - Starlight by Astro JS .</p><div class=tiptap__raw data-title=Astro Starlight Documentation Template with Blog &amp; Landing Page (Astro Docus) data-url=https://www.youtube.com/watch?v=waPBf5oGyOM data-thumbnail=https://i.ytimg.com/vi/waPBf5oGyOM/maxresdefault.jpg><div><div style=left: 0; width: 100%; height: 0; position: relative; padding-bottom: 56.25%;><iframe src=https://www.youtube-nocookie.com/embed/waPBf5oGyOM style=top: 0; left: 0; width: 100%; height: 100%; position: absolute; border: 0; allowfullscreen= allow=accelerometer *; clipboard-write *; encrypted-media *; gyroscope *; picture-in-picture *; web-share *; fullscreen *;></iframe></div></div></div><p><br></p><p>Astro Docus — Premium Documentation Template for Astro + Starlight</p><p>Build a complete documentation website with blog, landing page, and pricing — all in one Astro project. No database. No monthly fees. Just files in, files out.</p><hr><h2>Why Astro Docus</h2><p>Most documentation sites are either too plain, too slow, or too expensive to maintain. Astro Docus solves all three:</p><ul>
 <li>Static output that loads instantly</li>
 <li>JSON-driven content — edit text without touching code</li>
 <li>Full blog system with tags, categories, and RSS</li>

@@ -16,9 +16,9 @@ tags:
  - dart
  - flutter
 layout: template-detil.cax
-date: 2026-12-02
+date: 2026-12-12
 updated: 
 ---
 
-<p>Flutter Gallery themes - source code free</p><div class=tiptap__raw><div><div style=left: 0; width: 100%; height: 0; position: relative; padding-bottom: 56.25%;><iframe src=//cdn.iframe.ly/api/iframe?url=https%3A%2F%2Fyoutu.be%2F335YTXpKx4Q&amp;key=31708e31359468f73bc5b03e9dcab7da style=top: 0; left: 0; width: 100%; height: 100%; position: absolute; border: 0; allowfullscreen= scrolling=no allow=accelerometer *; clipboard-write *; encrypted-media *; gyroscope *; picture-in-picture *; web-share *;></iframe></div></div></div><p>Learn flutter dart build gallery app - free download source code</p><p><br></p>
+<p>Flutter Gallery themes - source code free</p><div class=tiptap__raw><div><div style=left: 0; width: 100%; height: 0; position: relative; padding-bottom: 56.25%;><iframe src=https://www.youtube-nocookie.com/embed/335YTXpKx4Q style=top: 0; left: 0; width: 100%; height: 100%; position: absolute; border: 0; allowfullscreen= scrolling=no allow=accelerometer *; clipboard-write *; encrypted-media *; gyroscope *; picture-in-picture *; web-share *;></iframe></div></div></div><p>Learn flutter dart build gallery app - free download source code</p><p><br></p>
 

@@ -6,7 +6,7 @@ image_raw: https://public-files.gumroad.com/tbenpmbgr651d2yaoyc9592k1x48
 download: https://creativitaz.gumroad.com/l/bandit
 price: Free
 price_cents: 0
-sales: 34
+sales: 35
 tags:
  - themes
  - template
@@ -16,11 +16,11 @@ tags:
  - web design
  - web development
 layout: template-detil.cax
-date: 2026-12-02
+date: 2026-12-12
 updated: 
 ---
 
-<p>If you need built and develope your website project with clean design so the bandit is best solution for help you built modern website with flatfile cms and clean design.</p><div class=tiptap__raw><div><div style=left: 0; width: 100%; height: 0; position: relative; padding-bottom: 56.25%;><iframe src=//cdn.iframe.ly/api/iframe?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3D6mq0YjHIsWk&amp;key=31708e31359468f73bc5b03e9dcab7da style=top: 0; left: 0; width: 100%; height: 100%; position: absolute; border: 0; allowfullscreen= allow=accelerometer *; clipboard-write *; encrypted-media *; gyroscope *; picture-in-picture *; web-share *; fullscreen *;></iframe></div></div></div><p>Very clean with white colour , include with cover image and extra plugins make your site elegant. you can use this <a href=https://bludit.axcora.com/the-bandit target=_blank rel=noopener noreferrer nofollow>bludit themes template</a> for implement to your project.</p><hr><p>The Bandit is a bold and clean website template themes.</p><p>Developed with <a href=https://bludit.com/ target=_blank rel=noopener noreferrer nofollow>Bludit</a> flat-file CMS, make easy for update website and content on backend admin panel.</p><p>No Database, make your website super fast!!</p><p>Just download source code and upload on your project, then run installation, and your website is live!!</p><p>Get Start with Bandit project now.</p><p>LIVE DEMO:<br><a href=https://l.meta.ai/?u=https%3A%2F%2Faxcora.my.id%2Fbludit%2Fbandit%2F&amp;h=AUCf9o5l6WfvYO98JW13tbDJNt7wptrigM6vYUbFBO10jKz-B88EuVDU70lkAnRYjaCWMQXj11xybBd_6xF1whbBkFIdf0oWQ7BEE3pWE4Ua1WyfTtaOw3FZqKWTZin5Ay9DO00Se4ZFpQAk3ZHjxW3xwQgo7p_m5eRWLA target=_blank rel=noopener noreferrer nofollow></a><a target=_blank rel=noopener noreferrer nofollow href=https://axcora.my.id/bludit/bandit/>https://axcora.my.id/bludit/bandit</a>/</p><p>WHAT YOU GET — FREE &amp; OPEN SOURCE</p><p>This is FREE open source code. Download, use, and modify it for your own project.</p><p>Bandit includes:</p><ul>
+<p>If you need built and develope your website project with clean design so the bandit is best solution for help you built modern website with flatfile cms and clean design.</p><div class=tiptap__raw><div><div style=left: 0; width: 100%; height: 0; position: relative; padding-bottom: 56.25%;><iframe src=https://www.youtube-nocookie.com/embed/6mq0YjHIsWk style=top: 0; left: 0; width: 100%; height: 100%; position: absolute; border: 0; allowfullscreen= allow=accelerometer *; clipboard-write *; encrypted-media *; gyroscope *; picture-in-picture *; web-share *; fullscreen *;></iframe></div></div></div><p>Very clean with white colour , include with cover image and extra plugins make your site elegant. you can use this <a href=https://bludit.axcora.com/the-bandit target=_blank rel=noopener noreferrer nofollow>bludit themes template</a> for implement to your project.</p><hr><p>The Bandit is a bold and clean website template themes.</p><p>Developed with <a href=https://bludit.com/ target=_blank rel=noopener noreferrer nofollow>Bludit</a> flat-file CMS, make easy for update website and content on backend admin panel.</p><p>No Database, make your website super fast!!</p><p>Just download source code and upload on your project, then run installation, and your website is live!!</p><p>Get Start with Bandit project now.</p><p>LIVE DEMO:<br><a href=https://l.meta.ai/?u=https%3A%2F%2Faxcora.my.id%2Fbludit%2Fbandit%2F&amp;h=AUCf9o5l6WfvYO98JW13tbDJNt7wptrigM6vYUbFBO10jKz-B88EuVDU70lkAnRYjaCWMQXj11xybBd_6xF1whbBkFIdf0oWQ7BEE3pWE4Ua1WyfTtaOw3FZqKWTZin5Ay9DO00Se4ZFpQAk3ZHjxW3xwQgo7p_m5eRWLA target=_blank rel=noopener noreferrer nofollow></a><a target=_blank rel=noopener noreferrer nofollow href=https://axcora.my.id/bludit/bandit/>https://axcora.my.id/bludit/bandit</a>/</p><p>WHAT YOU GET — FREE &amp; OPEN SOURCE</p><p>This is FREE open source code. Download, use, and modify it for your own project.</p><p>Bandit includes:</p><ul>
 <li>Bold and clean website template theme</li>
 <li>Flat-File CMS — WITHOUT database, make your website super fast</li>
 <li>Full source code</li>

@@ -16,9 +16,15 @@ tags:
  - web design
  - web development
 layout: template-detil.cax
-date: 2026-12-02
+date: 2026-12-12
 updated: 
 ---
 
-<p>Built JAMSTACK DOC Project with Dockar</p><p>Free and Open Source Code Project.</p><div class=tiptap__raw><div><div style=left: 0; width: 100%; height: 0; position: relative; padding-bottom: 56.25%;><iframe src=//cdn.iframe.ly/api/iframe?url=https%3A%2F%2Fyoutu.be%2FACIhddCkgtk&amp;key=31708e31359468f73bc5b03e9dcab7da style=top: 0; left: 0; width: 100%; height: 100%; position: absolute; border: 0; allowfullscreen= scrolling=no allow=accelerometer *; clipboard-write *; encrypted-media *; gyroscope *; picture-in-picture *; web-share *;></iframe></div></div></div><p><br></p><p>Features: </p><ul><li>Eleventy Navigation Docs</li><li>Eleventy Image</li><li>Page Find</li><li>Table Of Content</li><li>Youtube Lite</li></ul><p><br></p><p>Download Now , and get started built your doc project with Dockar</p>
+<p>Built JAMSTACK DOC Project with Dockar</p><p>Free and Open Source Code Project.</p><div class=tiptap__raw><div><div style=left: 0; width: 100%; height: 0; position: relative; padding-bottom: 56.25%;><iframe src=https://www.youtube-nocookie.com/embed/ACIhddCkgtk style=top: 0; left: 0; width: 100%; height: 100%; position: absolute; border: 0; allowfullscreen= scrolling=no allow=accelerometer *; clipboard-write *; encrypted-media *; gyroscope *; picture-in-picture *; web-share *;></iframe></div></div></div><p><br></p><p>Features: </p><ul>
+<li>Eleventy Navigation Docs</li>
+<li>Eleventy Image</li>
+<li>Page Find</li>
+<li>Table Of Content</li>
+<li>Youtube Lite</li>
+</ul><p><br></p><p>Download Now , and get started built your doc project with Dockar</p>
 

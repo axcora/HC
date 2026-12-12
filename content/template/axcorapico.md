@@ -16,9 +16,9 @@ tags:
  - web design
  - web development
 layout: template-detil.cax
-date: 2026-12-02
+date: 2026-12-12
 updated: 
 ---
 
-<p>Clean and modern website design for your modern website.</p><p>Free and open source code project for help you develope modern website project.</p><div class=tiptap__raw><div><div style=left: 0; width: 100%; height: 0; position: relative; padding-bottom: 56.25%;><iframe src=//cdn.iframe.ly/api/iframe?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DtAuLBwtkSHc&amp;key=31708e31359468f73bc5b03e9dcab7da style=top: 0; left: 0; width: 100%; height: 100%; position: absolute; border: 0; allowfullscreen= scrolling=no allow=accelerometer *; clipboard-write *; encrypted-media *; gyroscope *; picture-in-picture *; web-share *;></iframe></div></div></div><p>Axcora pico is develope with pico css + cms , work with markdown and YAML files, no need database, make your website super fast !!</p><p>Download axcora pico source code project, and built your clean modern website now !!</p>
+<p>Clean and modern website design for your modern website.</p><p>Free and open source code project for help you develope modern website project.</p><div class=tiptap__raw><div><div style=left: 0; width: 100%; height: 0; position: relative; padding-bottom: 56.25%;><iframe src=https://www.youtube-nocookie.com/embed/tAuLBwtkSHc style=top: 0; left: 0; width: 100%; height: 100%; position: absolute; border: 0; allowfullscreen= scrolling=no allow=accelerometer *; clipboard-write *; encrypted-media *; gyroscope *; picture-in-picture *; web-share *;></iframe></div></div></div><p>Axcora pico is develope with pico css + cms , work with markdown and YAML files, no need database, make your website super fast !!</p><p>Download axcora pico source code project, and built your clean modern website now !!</p>
 

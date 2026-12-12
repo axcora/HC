@@ -16,9 +16,9 @@ tags:
  - web development
  - code igniter
 layout: template-detil.cax
-date: 2026-12-02
+date: 2026-12-12
 updated: 
 ---
 
-<p>Code Iginter Landing Page Free Download - for develope your company profile or portfolio website</p><div class=tiptap__raw><div><div style=left: 0; width: 100%; height: 0; position: relative; padding-bottom: 56.25%;><iframe src=//cdn.iframe.ly/api/iframe?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DYQKWSt_tAe0&amp;key=31708e31359468f73bc5b03e9dcab7da style=top: 0; left: 0; width: 100%; height: 100%; position: absolute; border: 0; allowfullscreen= scrolling=no allow=accelerometer *; clipboard-write *; encrypted-media *; gyroscope *; picture-in-picture *; web-share *;></iframe></div></div></div><p><br></p><p>No database needed, with modern unique concept .</p><p>This is a static code igniter themes template - fast website with auto SEO injection.</p>
+<p>Code Iginter Landing Page Free Download - for develope your company profile or portfolio website</p><div class=tiptap__raw><div><div style=left: 0; width: 100%; height: 0; position: relative; padding-bottom: 56.25%;><iframe src=https://www.youtube-nocookie.com/embed/YQKWSt_tAe0 style=top: 0; left: 0; width: 100%; height: 100%; position: absolute; border: 0; allowfullscreen= scrolling=no allow=accelerometer *; clipboard-write *; encrypted-media *; gyroscope *; picture-in-picture *; web-share *;></iframe></div></div></div><p><br></p><p>No database needed, with modern unique concept .</p><p>This is a static code igniter themes template - fast website with auto SEO injection.</p>
 

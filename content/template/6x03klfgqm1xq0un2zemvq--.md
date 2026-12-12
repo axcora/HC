@@ -15,7 +15,7 @@ tags:
  - website template
  - web design
 layout: template-detil.cax
-date: 2026-12-02
+date: 2026-12-12
 updated: 
 ---
 

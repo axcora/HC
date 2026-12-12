@@ -16,11 +16,11 @@ tags:
  - web design
  - web development
 layout: template-detil.cax
-date: 2026-12-02
+date: 2026-12-12
 updated: 
 ---
 
-<h2>Create a modern minimalist site with litov.</h2><div class=tiptap__raw data-title=Jamstack cms - 11ty LITOV Minimalist themes template data-url=https://www.youtube.com/watch?v=N-EMhpmg64E data-thumbnail=https://i.ytimg.com/vi/N-EMhpmg64E/maxresdefault.jpg><div><div style=left: 0; width: 100%; height: 0; position: relative; padding-bottom: 56.25%;><iframe src=https://iframely.net/api/iframe?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DN-EMhpmg64E&amp;key=31708e31359468f73bc5b03e9dcab7da style=top: 0; left: 0; width: 100%; height: 100%; position: absolute; border: 0; allowfullscreen= allow=accelerometer *; clipboard-write *; encrypted-media *; gyroscope *; picture-in-picture *; web-share *; fullscreen *;></iframe></div></div></div><p><strong>LITOV 2.0 - Build Awesome Edition ⚡️ | The Minimalist JAMstack Theme That Converts</strong><br><br><strong>Stop using slow WordPress themes. Litov is built with Build Awesome (Eleventy v4) + TinaCMS for 100/100 PageSpeed and instant SEO.</strong><br><br>Adopted by 200+ agencies for landing pages, SaaS, portfolios &amp; blogs.<br><br><strong>🔥 WHAT'S NEW IN 2.0 - BUILD AWESOME EDITION:</strong><br></p><ul>
+<h2>Create a modern minimalist site with litov.</h2><div class=tiptap__raw data-title=Jamstack cms - 11ty LITOV Minimalist themes template data-url=https://www.youtube.com/watch?v=N-EMhpmg64E data-thumbnail=https://i.ytimg.com/vi/N-EMhpmg64E/maxresdefault.jpg><div><div style=left: 0; width: 100%; height: 0; position: relative; padding-bottom: 56.25%;><iframe src=https://www.youtube-nocookie.com/embed/N-EMhpmg64E style=top: 0; left: 0; width: 100%; height: 100%; position: absolute; border: 0; allowfullscreen= allow=accelerometer *; clipboard-write *; encrypted-media *; gyroscope *; picture-in-picture *; web-share *; fullscreen *;></iframe></div></div></div><p><strong>LITOV 2.0 - Build Awesome Edition ⚡️ | The Minimalist JAMstack Theme That Converts</strong><br><br><strong>Stop using slow WordPress themes. Litov is built with Build Awesome (Eleventy v4) + TinaCMS for 100/100 PageSpeed and instant SEO.</strong><br><br>Adopted by 200+ agencies for landing pages, SaaS, portfolios &amp; blogs.<br><br><strong>🔥 WHAT'S NEW IN 2.0 - BUILD AWESOME EDITION:</strong><br></p><ul>
 <li>Now powered by <strong>@</strong><a href=http://awesome.me/buildawesome target=_blank rel=noopener noreferrer nofollow><strong>awesome.me/buildawesome</strong></a><strong> v4.0.0-alpha.10</strong> (Eleventy v4)</li>
 <li>Node 22.15+ ready, Batched Incremental Build, 22% smaller bundle</li>
 <li><strong>First theme in market to support Build Awesome</strong></li>

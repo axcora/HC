@@ -16,11 +16,11 @@ tags:
  - web design
  - web development
 layout: template-detil.cax
-date: 2026-12-02
+date: 2026-12-12
 updated: 
 ---
 
-<p>Build a documentation site for web developers and ui designers using this theme.</p><p>Free download and full open source code for you.</p><p>Built using 11ty eleventy integrated with decap headless cms makes it easy for you to work.</p><p>Attractive design, with swipper slider becomes more elegant.</p><div class=tiptap__raw data-title=Free download portfolio web developer and UI Designer themes template data-url=https://www.youtube.com/watch?v=O__KMyIWBxA data-thumbnail=https://i.ytimg.com/vi/O__KMyIWBxA/maxresdefault.jpg><div><div style=left: 0; width: 100%; height: 0; position: relative; padding-bottom: 56.25%;><iframe src=//cdn.iframe.ly/api/iframe?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DO__KMyIWBxA&amp;key=31708e31359468f73bc5b03e9dcab7da style=top: 0; left: 0; width: 100%; height: 100%; position: absolute; border: 0; allowfullscreen= scrolling=no allow=accelerometer *; clipboard-write *; encrypted-media *; gyroscope *; picture-in-picture *; web-share *;></iframe></div></div></div><p><br></p><p>Features:</p><ul>
+<p>Build a documentation site for web developers and ui designers using this theme.</p><p>Free download and full open source code for you.</p><p>Built using 11ty eleventy integrated with decap headless cms makes it easy for you to work.</p><p>Attractive design, with swipper slider becomes more elegant.</p><div class=tiptap__raw data-title=Free download portfolio web developer and UI Designer themes template data-url=https://www.youtube.com/watch?v=O__KMyIWBxA data-thumbnail=https://i.ytimg.com/vi/O__KMyIWBxA/maxresdefault.jpg><div><div style=left: 0; width: 100%; height: 0; position: relative; padding-bottom: 56.25%;><iframe src=https://www.youtube-nocookie.com/embed/O__KMyIWBxA style=top: 0; left: 0; width: 100%; height: 100%; position: absolute; border: 0; allowfullscreen= scrolling=no allow=accelerometer *; clipboard-write *; encrypted-media *; gyroscope *; picture-in-picture *; web-share *;></iframe></div></div></div><p><br></p><p>Features:</p><ul>
 <li>Home Page</li>
 <li>Project List</li>
 <li>Project Page with Video</li>

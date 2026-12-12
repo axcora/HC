@@ -16,9 +16,9 @@ tags:
  - web design
  - web development
 layout: template-detil.cax
-date: 2026-12-02
+date: 2026-12-12
 updated: 
 ---
 
-<p>Develope your modern website with bootstrap flatfile cms , no database , make your website super fast and SEO !!</p><div class=tiptap__raw><div><div style=left: 0; width: 100%; height: 0; position: relative; padding-bottom: 56.25%;><iframe src=//cdn.iframe.ly/api/iframe?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3D1QeSTmPelRw&amp;key=31708e31359468f73bc5b03e9dcab7da style=top: 0; left: 0; width: 100%; height: 100%; position: absolute; border: 0; allowfullscreen= scrolling=no allow=accelerometer *; clipboard-write *; encrypted-media *; gyroscope *; picture-in-picture *; web-share *;></iframe></div></div></div><p>Full frontend landing page concept + include backend admin cms</p><figure><img src=https://public-files.gumroad.com/gdy93ib8put07if4etguoa8692tb><p class=figcaption></p></figure><p>Download now !!</p><p><br></p>
+<p>Develope your modern website with bootstrap flatfile cms , no database , make your website super fast and SEO !!</p><div class=tiptap__raw><div><div style=left: 0; width: 100%; height: 0; position: relative; padding-bottom: 56.25%;><iframe src=https://www.youtube-nocookie.com/embed/1QeSTmPelRw style=top: 0; left: 0; width: 100%; height: 100%; position: absolute; border: 0; allowfullscreen= scrolling=no allow=accelerometer *; clipboard-write *; encrypted-media *; gyroscope *; picture-in-picture *; web-share *;></iframe></div></div></div><p>Full frontend landing page concept + include backend admin cms</p><figure><img src=https://public-files.gumroad.com/gdy93ib8put07if4etguoa8692tb><p class=figcaption></p></figure><p>Download now !!</p><p><br></p>
 

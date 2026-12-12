@@ -6,7 +6,7 @@ image_raw: https://public-files.gumroad.com/hgi420ddy715bqjnd19ozszmlnk6
 download: https://creativitaz.gumroad.com/l/wwrqzl
 price: Free
 price_cents: 0
-sales: 43
+sales: 44
 tags:
  - themes
  - template
@@ -16,11 +16,11 @@ tags:
  - web design
  - web development
 layout: template-detil.cax
-date: 2026-12-02
+date: 2026-12-12
 updated: 
 ---
 
-<p>BLUG - BLUdit Blog</p><p>Built modern fast website with bludit flatfile cms feat tailwind css</p><div class=tiptap__raw><div><div style=left: 0; width: 100%; height: 0; position: relative; padding-bottom: 56.25%;><iframe src=//cdn.iframe.ly/api/iframe?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DgPDF-bdwCrM&amp;key=31708e31359468f73bc5b03e9dcab7da style=top: 0; left: 0; width: 100%; height: 100%; position: absolute; border: 0; allowfullscreen= allow=accelerometer *; clipboard-write *; encrypted-media *; gyroscope *; picture-in-picture *; web-share *; fullscreen *;></iframe></div></div></div><h2>🎨 BLUG — Fast &amp; Modern Tailwind Blog for Bludit CMS</h2><h3>Build a Beautiful, Lightning-Fast Blog — Powered by Tailwind CSS &amp; Bludit</h3><p><strong>BLUG</strong> is a clean, modern blog design built for <strong>Bludit flat-file CMS</strong>, styled with the popular <strong>Tailwind CSS</strong> framework. Fast, lightweight, and fully customizable — perfect for personal blogs, tutorials, or content-focused websites.</p><p>👉 <strong>Live Demo:</strong> <a href=https://axcora.my.id/bludit/blug/ target=_blank rel=noopener noreferrer nofollow></a><a target=_blank rel=noopener noreferrer nofollow href=https://axcora.my.id/bludit/blug/>https://axcora.my.id/bludit/blug</a>/</p><hr><h3>✨ Why Choose BLUG?</h3><ul>
+<p>BLUG - BLUdit Blog</p><p>Built modern fast website with bludit flatfile cms feat tailwind css</p><div class=tiptap__raw><div><div style=left: 0; width: 100%; height: 0; position: relative; padding-bottom: 56.25%;><iframe src=https://www.youtube-nocookie.com/embed/gPDF-bdwCrM style=top: 0; left: 0; width: 100%; height: 100%; position: absolute; border: 0; allowfullscreen= allow=accelerometer *; clipboard-write *; encrypted-media *; gyroscope *; picture-in-picture *; web-share *; fullscreen *;></iframe></div></div></div><h2>🎨 BLUG — Fast &amp; Modern Tailwind Blog for Bludit CMS</h2><h3>Build a Beautiful, Lightning-Fast Blog — Powered by Tailwind CSS &amp; Bludit</h3><p><strong>BLUG</strong> is a clean, modern blog design built for <strong>Bludit flat-file CMS</strong>, styled with the popular <strong>Tailwind CSS</strong> framework. Fast, lightweight, and fully customizable — perfect for personal blogs, tutorials, or content-focused websites.</p><p>👉 <strong>Live Demo:</strong> <a href=https://axcora.my.id/bludit/blug/ target=_blank rel=noopener noreferrer nofollow></a><a target=_blank rel=noopener noreferrer nofollow href=https://axcora.my.id/bludit/blug/>https://axcora.my.id/bludit/blug</a>/</p><hr><h3>✨ Why Choose BLUG?</h3><ul>
 <li>🚀 <strong>Built with Tailwind CSS</strong> — Modern utility-first styling that's easy to customize</li>
 <li>⚡ <strong>Bludit Flat-File CMS</strong> — No database needed. Lightning-fast performance, simple setup</li>
 <li>📈 <strong>Great Performance</strong> — Optimized for speed and strong Lighthouse scores</li>

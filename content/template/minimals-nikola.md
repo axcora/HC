@@ -16,9 +16,9 @@ tags:
  - web design
  - web development
 layout: template-detil.cax
-date: 2026-12-02
+date: 2026-12-12
 updated: 
 ---
 
-<p>Let develop your website and blog project with python jamtsack tech - Nikola Static Site Generator</p><p>MInimals is a clean and minimalist design for python SSG nikola project.</p><p>Make easy for you built complete set site with minimals.</p><div class=tiptap__raw><div><div style=left: 0; width: 100%; height: 0; position: relative; padding-bottom: 56.25%;><iframe src=//cdn.iframe.ly/api/iframe?url=https%3A%2F%2Fyoutu.be%2FLM6GRXAUhiU&amp;key=31708e31359468f73bc5b03e9dcab7da style=top: 0; left: 0; width: 100%; height: 100%; position: absolute; border: 0; allowfullscreen= scrolling=no allow=accelerometer *; clipboard-write *; encrypted-media *; gyroscope *; picture-in-picture *; web-share *;></iframe></div></div></div><p><br></p><p>Download Now and Run your site blast fast with minimals nikola </p><p><br></p>
+<p>Let develop your website and blog project with python jamtsack tech - Nikola Static Site Generator</p><p>MInimals is a clean and minimalist design for python SSG nikola project.</p><p>Make easy for you built complete set site with minimals.</p><div class=tiptap__raw><div><div style=left: 0; width: 100%; height: 0; position: relative; padding-bottom: 56.25%;><iframe src=https://www.youtube-nocookie.com/embed/LM6GRXAUhiU style=top: 0; left: 0; width: 100%; height: 100%; position: absolute; border: 0; allowfullscreen= scrolling=no allow=accelerometer *; clipboard-write *; encrypted-media *; gyroscope *; picture-in-picture *; web-share *;></iframe></div></div></div><p><br></p><p>Download Now and Run your site blast fast with minimals nikola </p><p><br></p>
 

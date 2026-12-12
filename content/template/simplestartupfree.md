@@ -16,9 +16,9 @@ tags:
  - web design
  - web development
 layout: template-detil.cax
-date: 2026-12-02
+date: 2026-12-12
 updated: 
 ---
 
-<p>Simple startup landing page website flatfile cms no database , fast website and SEO, free download full source code.</p><div class=tiptap__raw><div><div style=left: 0; width: 100%; height: 0; position: relative; padding-bottom: 56.25%;><iframe src=//cdn.iframe.ly/api/iframe?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DT_qlgBGpmHM&amp;key=31708e31359468f73bc5b03e9dcab7da style=top: 0; left: 0; width: 100%; height: 100%; position: absolute; border: 0; allowfullscreen= scrolling=no allow=accelerometer *; clipboard-write *; encrypted-media *; gyroscope *; picture-in-picture *; web-share *;></iframe></div></div></div><p>Full landing page concept design.</p><figure><img src=https://public-files.gumroad.com/05ribgd400tmudyeeih1vswy5ydj><p class=figcaption></p></figure><p><br></p><p>Download now , and run on your project.</p><p><br></p>
+<p>Simple startup landing page website flatfile cms no database , fast website and SEO, free download full source code.</p><div class=tiptap__raw><div><div style=left: 0; width: 100%; height: 0; position: relative; padding-bottom: 56.25%;><iframe src=https://www.youtube-nocookie.com/embed/T_qlgBGpmHM style=top: 0; left: 0; width: 100%; height: 100%; position: absolute; border: 0; allowfullscreen= scrolling=no allow=accelerometer *; clipboard-write *; encrypted-media *; gyroscope *; picture-in-picture *; web-share *;></iframe></div></div></div><p>Full landing page concept design.</p><figure><img src=https://public-files.gumroad.com/05ribgd400tmudyeeih1vswy5ydj><p class=figcaption></p></figure><p><br></p><p>Download now , and run on your project.</p><p><br></p>
 
