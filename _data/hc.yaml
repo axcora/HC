@@ -88,7 +88,7 @@ services:
   info: "Websites, POS, booking, CMS, AI - built to own, not rent."
   list:
     - title: "AI Website - Autoblog & RAG Chatbot"
-      info: "AI Automation"
+      info: "AI RAG"
       image: "jamstack-cms/design-your-website-with-progresive-web-application_aechjx.jpg"
       description: "AI autoblog publishes SEO articles from your own products and services. RAG chat answers visitors from your collection only, never off-topic. You own 100% code, repo, and data."
       button:
