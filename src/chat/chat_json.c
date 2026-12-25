@@ -151,6 +151,7 @@ static void slug_from_filename(const char *name, char *out, size_t out_size) {
 
 static void category_from_path(const char *dir_path, char *out, size_t out_size) {
     const char *prefix = "content/themes/";
+    if (strncmp(dir_path, "content/software/", 17) == 0) prefix = "content/software/";
     size_t pl = strlen(prefix);
     const char *cat = "stack";
     if (strncmp(dir_path, prefix, pl) == 0) {
@@ -179,6 +180,7 @@ static void category_from_path(const char *dir_path, char *out, size_t out_size)
 static int is_premium_tag(const char *tag) {
     if (ci_equal(tag, "premium")) return 1;
     if (ci_equal(tag, "premiumthemes")) return 1;
+    if (ci_equal(tag, "premiumsoftware")) return 1;
     if (ci_equal(tag, "featuredpremium")) return 1;
     if (ci_equal(tag, "premium-themes")) return 1;
     return 0;
@@ -187,6 +189,7 @@ static int is_premium_tag(const char *tag) {
 static int is_free_tag(const char *tag) {
     if (ci_equal(tag, "free")) return 1;
     if (ci_equal(tag, "freethemes")) return 1;
+    if (ci_equal(tag, "freesoftware")) return 1;
     if (ci_equal(tag, "featuredfree")) return 1;
     return 0;
 }
@@ -203,7 +206,7 @@ static void clean_price(const char *in, char *out, size_t out_size) {
     if (j == 0) strncpy(out, "0", out_size);
 }
 
-static void scan_dir_recursive(const char *dir_path, FILE *out, int *first, int *count) {
+static void scan_dir_recursive(const char *dir_path, const char *base, const char *type, FILE *out, int *first, int *count) {
     DIR *d = opendir(dir_path);
     if (!d) return;
 
@@ -220,7 +223,7 @@ static void scan_dir_recursive(const char *dir_path, FILE *out, int *first, int 
         if (stat(path, &st) != 0) continue;
 
         if (S_ISDIR(st.st_mode)) {
-            scan_dir_recursive(path, out, first, count);
+            scan_dir_recursive(path, base, type, out, first, count);
             continue;
         }
 
@@ -250,7 +253,7 @@ static void scan_dir_recursive(const char *dir_path, FILE *out, int *first, int 
         const char *use_cat = t.category[0] ? t.category : cat;
 
         char url[512];
-        snprintf(url, sizeof(url), "/themes/%s/%s/", use_cat, t.slug);
+        snprintf(url, sizeof(url), "/%s/%s/%s/", base, use_cat, t.slug);
 
         char price_clean[64];
         clean_price(t.price, price_clean, sizeof(price_clean));
@@ -268,9 +271,9 @@ static void scan_dir_recursive(const char *dir_path, FILE *out, int *first, int 
 
         fprintf(out,
             "  {\"title\":\"%s\",\"slug\":\"%s\",\"url\":\"%s\",\"image\":\"%s\","
-            "\"demo\":\"%s\","
+            "\"demo\":\"%s\",\"type\":\"%s\",\"category\":\"%s\","
             "\"description\":\"%s\",\"price\":\"%s\",\"is_premium\":%s,\"is_free\":%s,\"tags\":[",
-            esc_title, esc_slug, esc_url, esc_img, esc_demo, esc_desc,
+            esc_title, esc_slug, esc_url, esc_img, esc_demo, type, use_cat, esc_desc,
             price_clean,
             is_premium ? "true" : "false",
             is_free ? "true" : "false");
@@ -302,7 +305,8 @@ int cax_chat_generate_index(const char *themes_dir, const char *out_file) {
 
     fprintf(out, "[\n");
     int first = 1, count = 0;
-    scan_dir_recursive(themes_dir, out, &first, &count);
+    scan_dir_recursive(themes_dir, "themes", "theme", out, &first, &count);
+    scan_dir_recursive("content/software", "software", "software", out, &first, &count);
     fprintf(out, "\n]\n");
     fclose(out);
 

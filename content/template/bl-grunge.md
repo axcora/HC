@@ -6,7 +6,7 @@ image_raw: https://public-files.gumroad.com/d3ojfh9mwibk6vj2uorlhnznt4rh
 download: https://creativitaz.gumroad.com/l/bl-grunge
 price: Free
 price_cents: 0
-sales: 30
+sales: 31
 tags:
  - themes
  - template
@@ -16,7 +16,7 @@ tags:
  - web design
  - web development
 layout: template-detil.cax
-date: 2026-12-12
+date: 2026-12-25
 updated: 
 ---
 

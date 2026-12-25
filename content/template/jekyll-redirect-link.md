@@ -6,7 +6,7 @@ image_raw: https://public-files.gumroad.com/5s30ueozupshwmatngarp7bs4dft
 download: https://creativitaz.gumroad.com/l/jekyll-redirect-link
 price: Free
 price_cents: 0
-sales: 1
+sales: 2
 tags:
  - themes
  - template
@@ -16,7 +16,7 @@ tags:
  - web development
  - redirect link
 layout: template-detil.cax
-date: 2026-12-12
+date: 2026-12-25
 updated: 
 ---
 

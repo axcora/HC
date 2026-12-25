@@ -38,6 +38,7 @@ tags:
     - source code
     - premium software
     - premiumsoftware
+    - featuredsoftware
 faq:
     - q: "What is Bluesky Autopilot, and what problem does it solve?"
       a: "Bluesky Autopilot is source code that turns your product list into Bluesky video posts automatically. You prepare your list once, and the script creates the video and post for you, one by one, every 2 days. Making 1 video post takes time. Making 100 posts takes forever. This system removes the recording, editing, and posting work for product videos."

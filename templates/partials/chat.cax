@@ -58,9 +58,9 @@
         '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-3 11H7v-2h10v2zm0-3H7V8h10v2zm0-3H7V5h10v2z"/></svg>',
         '</button>',
         '<div class="hc-panel" id="hc-panel" role="dialog" aria-label="Theme assistant" aria-modal="false">',
-        '<div class="hc-head"><div class="hc-head-txt">Theme Assistant<span>Premium &amp; free collections</span></div><button class="hc-close" id="hc-close" type="button" aria-label="Close chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button></div>',
+        '<div class="hc-head"><div class="hc-head-txt">HC Assistant<span>Themes, software &amp; custom builds</span></div><button class="hc-close" id="hc-close" type="button" aria-label="Close chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button></div>',
         '<div class="hc-body" id="hc-body" role="log" aria-live="polite" aria-label="Chat messages"></div>',
-        '<div class="hc-input-wrap"><input class="hc-input" id="hc-input" type="text" aria-label="Ask about themes" placeholder="e.g. free astro theme"><button class="hc-send" id="hc-send" type="button" aria-label="Send message">Send</button></div>',
+        '<div class="hc-input-wrap"><input class="hc-input" id="hc-input" type="text" aria-label="Ask about themes" placeholder="e.g. autopilot or astro theme"><button class="hc-send" id="hc-send" type="button" aria-label="Send message">Send</button></div>',
         '</div>'
     ].join('');
 
@@ -78,6 +78,7 @@
     var THEMES_URL = '/themes/';
     var SERVICES_URL = '/services/';
     var CLOUDINARY_BASE = 'https://res.cloudinary.com/hockeycorp/image/upload/w_334/q_auto:low/f_avif/v1699871939/website%20design/';
+    var CLOUDINARY_SOFTWARE_BASE = 'https://res.cloudinary.com/hockeycorp/image/upload/w_334/q_auto:low/f_avif/v1699871939/software/';
 
     var STORAGE_KEY_LAST_THEME = 'hc_last_viewed_theme';
     var STORAGE_KEY_LAST_VISIT = 'hc_last_visit_ts';
@@ -202,10 +203,11 @@
         return '';
     }
 
-    function buildImageUrl(imagePath) {
+    function buildImageUrl(imagePath, itemUrl) {
         if (!imagePath) return '';
         if (/^https?:\/\//i.test(imagePath)) return imagePath;
-        return CLOUDINARY_BASE + imagePath.replace(/^\//, '');
+        var base = String(itemUrl || '').indexOf('/software/') === 0 ? CLOUDINARY_SOFTWARE_BASE : CLOUDINARY_BASE;
+        return base + imagePath.replace(/^\//, '');
     }
 
     function addMsg(html, isUser) {
@@ -326,12 +328,13 @@
     }
 
     function themeCard(t) {
+        var isSoftware = String(t.url || '').indexOf('/software/') === 0;
         var badge = t.is_premium ? '💎 Premium' : '🆓 Free';
         var price = t.price && parseFloat(t.price) > 0 ? ' — $' + t.price : '';
 
         var html = '';
 
-        var imgUrl = buildImageUrl(t.image);
+        var imgUrl = buildImageUrl(t.image, t.url);
         if (imgUrl) {
             html += '<img src="' + esc(imgUrl) + '" alt="' + esc(t.title) + '" class="hc-theme-img" width="334" height="251" decoding="async" loading="lazy">';
         }
@@ -342,13 +345,13 @@
         html += '<div class="hc-cta">';
         var url = safeUrl(t.url);
         if (url) {
-            html += '<a href="' + esc(url) + '" class="hc-cta-primary">View theme →</a>';
+            html += '<a href="' + esc(url) + '" class="hc-cta-primary">View ' + (isSoftware ? 'software' : 'theme') + ' →</a>';
         }
         var demo = safeUrl(t.demo);
         if (demo) {
-            html += '<a href="' + esc(demo) + '" target="_blank" rel="noopener">Live demo</a>';
+            html += '<a href="' + esc(demo) + '" target="_blank" rel="noopener">' + (isSoftware ? 'Get it on Gumroad' : 'Live demo') + '</a>';
         }
-        if (t.is_free) {
+        if (t.is_free && !isSoftware) {
             html += '<a href="' + esc(PREMIUM_URL) + '">See premium version</a>';
         }
         html += '</div>';
@@ -444,7 +447,7 @@
         }
 
         var top = ranked.slice(0, 4).map(function (x) { return x.t; });
-        var out = 'Found ' + ranked.length + ' matching theme' + (ranked.length > 1 ? 's' : '') + ':<br><br>';
+        var out = 'Found ' + ranked.length + ' matching result' + (ranked.length > 1 ? 's' : '') + ':<br><br>';
         top.forEach(function (t) { out += themeCard(t) + '<br><br>'; });
 
         if (ranked.length > top.length) {
@@ -764,10 +767,10 @@
         }
 
         if (!msg) {
-            msg = 'Hey 👋 Looking for a theme? Tell me your stack (Astro, Next.js, SvelteKit, Blazor…) and project type (docs, SaaS, blog, commerce) — I\'ll match the right one.' +
+            msg = 'Hey 👋 Looking for a theme or software? Tell me your stack (Astro, Next.js, SvelteKit, Blazor…) or what you want to automate — I\'ll match the right one.' +
                   '<div class="hc-quick">' +
                   '<button type="button" data-hc-quick="free astro blog theme">Free Astro blog</button>' +
-                  '<button type="button" data-hc-quick="premium next.js saas theme">Premium Next.js SaaS</button>' +
+                  '<button type="button" data-hc-quick="youtube autopilot">YouTube Autopilot</button>' +
                   '<button type="button" data-hc-quick="I need a custom build">Custom build</button>' +
                   '</div>';
             autoCloseMs = 15000;
@@ -866,9 +869,6 @@
     });
 
     toggle.addEventListener('click', function () {
-        if (!panel.classList.contains('open')) {
-            try { var closed = parseInt(sessionStorage.getItem(SESSION_KEY_AUTO_CLOSE) || '0', 10); if (closed >= 2) return; } catch (e) {}
-        }
         var isOpen = panel.classList.toggle('open');
         toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
         toggle.classList.remove('hc-pulse');
@@ -878,7 +878,6 @@
             if (!initialized) initChat();
             loadThemes().then(function () {
                 if (!body.children.length) proactiveGreeting(true);
-                scheduleAutoClose(15000);
             });
         } else {
             try { localStorage.setItem(STORAGE_KEY_PANEL_OPEN, '0'); } catch (e) {}

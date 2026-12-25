@@ -843,6 +843,35 @@ void cax_builder_run(void) {
             cax_object_set_pointer(collections_obj,"featured_themes",featured_themes);
             cax_object_set_pointer(global_data, "featured_themes", featured_themes);
         }
+                CAXArray *software_src = (CAXArray*)cax_object_get_pointer(collections_obj, "software");
+        if(!software_src) software_src = (CAXArray*)cax_object_get_pointer(global_data, "software");
+        if(software_src){
+            CAXArray *featured_software = cax_array_new();
+            for(int i=0;i<software_src->count;i++){
+                CAXObject *post=(CAXObject*)software_src->items[i];
+                if(!post) continue;
+                CAXArray *arr=(CAXArray*)cax_object_get_pointer(post,"tags");
+                int ok=0;
+                if(arr){
+                    for(int k=0;k<arr->count;k++){
+                        void *p=arr->items[k];
+                        if(!p) continue;
+                        CAXObject *o=(CAXObject*)p;
+                        const char *v=cax_object_get_string(o,"value");
+                        if(!v) v=cax_object_get_string(o,"name");
+                        if(!v) v=(const char*)p;
+                        if(!v) continue;
+                        if(strcmp(v,"featuredsoftware")==0){ ok=1; break; }
+                    }
+                } else {
+                    const char *s=cax_object_get_string(post,"tags");
+                    if(s && strstr(s,"featuredsoftware")) ok=1;
+                }
+                if(ok) cax_array_add(featured_software, post);
+            }
+            cax_object_set_pointer(global_data,"featured_software",featured_software);
+            cax_object_set_pointer(collections_obj,"featured_software",featured_software);
+        }
         rewinddir(content_dir);
         while ((entry = readdir(content_dir))!= NULL) {
             if (entry->d_name[0] == '.') continue;

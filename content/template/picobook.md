@@ -6,7 +6,7 @@ image_raw: https://public-files.gumroad.com/bnmgyu34cra4wr6joxizaxmnv93l
 download: https://creativitaz.gumroad.com/l/picobook
 price: Free
 price_cents: 0
-sales: 4
+sales: 5
 tags:
  - themes
  - template
@@ -16,7 +16,7 @@ tags:
  - website template
  - website development
 layout: template-detil.cax
-date: 2026-12-12
+date: 2026-12-25
 updated: 
 ---
 

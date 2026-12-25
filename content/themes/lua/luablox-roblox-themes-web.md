@@ -840,7 +840,7 @@ Example in .lax file:
 <h1>@title</h1>
 <p>@content</p>
 @for collections.posts limit=3
-<h2><a href="@url">@title</a></h2>
+<h2><a href="&#64;url">&#64;title</a></h2>
 <p>@excerpt</p>
 @end
 ```

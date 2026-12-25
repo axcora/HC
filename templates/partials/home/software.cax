@@ -1,0 +1,22 @@
+<section class="section">
+  <div class="head">
+    <h2 class="huge display">{{ hc.software.title }}<br><em>{{ hc.software.description }}</em></h2>
+    <div class="badge-row">
+      <a href="{{ hc.software.button.url }}" class="btn btn-paper">{{ hc.software.button.text }} -></a>
+    </div>
+  </div>
+  <div class="grid-themes">
+    {% for item in collections.software | limit(6) %}
+      <a href="{{ item.url }}" class="card">
+        <h3 class="name display">{{ item.title }}<br><span>{{ item.description }}</span></h3>
+        <div class="thumb"><div class="thumb-inner"><img src="https://res.cloudinary.com/hockeycorp/image/upload/w_334/q_auto:low/f_avif/v1699871939/software/{{ item.image or hc.cover }}" alt="{{ item.title }}" loading="lazy"
+        width="334"
+        height="251"
+        decoding="async"/></div></div>
+        <div class="meta-tags">
+          {% if item.price %}<span class="tag">{{ item.price }}</span>{% endif %}
+        </div>
+      </a>
+    {% endfor %}
+  </div>
+</section>

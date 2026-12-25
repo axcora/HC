@@ -6,7 +6,7 @@ image_raw: https://public-files.gumroad.com/4bbjjkguiauxi6tkprt7sla1joyb
 download: https://creativitaz.gumroad.com/l/piconic
 price: Free
 price_cents: 0
-sales: 5
+sales: 6
 tags:
  - themes
  - template
@@ -16,7 +16,7 @@ tags:
  - website template
  - mobile app design
 layout: template-detil.cax
-date: 2026-12-12
+date: 2026-12-25
 updated: 
 ---
 

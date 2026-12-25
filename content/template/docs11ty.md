@@ -16,7 +16,7 @@ tags:
  - eleventy
  - 11ty
 layout: template-detil.cax
-date: 2026-12-12
+date: 2026-12-25
 updated: 
 ---
 

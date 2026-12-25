@@ -6,7 +6,7 @@ image_raw: https://public-files.gumroad.com/t2rjhepbimkl49h1bxcmr81lb8he
 download: https://creativitaz.gumroad.com/l/axcorapico
 price: Free
 price_cents: 0
-sales: 20
+sales: 21
 tags:
  - themes
  - template
@@ -16,7 +16,7 @@ tags:
  - web design
  - web development
 layout: template-detil.cax
-date: 2026-12-12
+date: 2026-12-25
 updated: 
 ---
 

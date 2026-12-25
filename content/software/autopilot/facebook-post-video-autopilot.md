@@ -37,6 +37,7 @@ tags:
     - source code
     - premium software
     - premiumsoftware
+    - featuredsoftware
 faq:
     - q: "What is FB Autopilot Bundle, and what problem does it solve?"
       a: "FB Autopilot Bundle automates your FB Page with 2 autopilots in 1 checkout. You get FB Video Autopilot and FB Auto Post together for $179, save $39. Your Page posts automatically every 2 days, 1 video post and 1 text + link post, without manual recording, editing, writing, and posting work."

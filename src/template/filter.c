@@ -99,13 +99,13 @@ CAXArray* cax_filter_by_tag(CAXArray *arr, const char *tag_val, CAXObject *ctx){
                 const char *v=_get_tag_val_safe(tarr->items[k]);
                 if(!v) continue;
                 if(strcmp(v,clean_tag)==0){ ok=1; break; }
-                if(strcmp(clean_tag,"featured")==0 && (strcmp(v,"featured")==0 || strcmp(v,"featuredthemes")==0)){ ok=1; break; }
+                if(strcmp(clean_tag,"featured")==0 && (strcmp(v,"featured")==0 || strcmp(v,"featuredthemes")==0 || strcmp(v,"featuredsoftware")==0)){ ok=1; break; }
             }
         } else {
             const char *tags=cax_object_get_string(obj,"tags");
             if(tags){
                 if(strstr(tags, clean_tag)) ok=1;
-                if(strcmp(clean_tag,"featured")==0 && (strstr(tags,"featured")||strstr(tags,"featuredthemes"))) ok=1;
+                if(strcmp(clean_tag,"featured")==0 && (strstr(tags,"featured")||strstr(tags,"featuredthemes")||strstr(tags,"featuredsoftware"))) ok=1;
             }
         }
         if(ok) cax_array_add(out,obj);

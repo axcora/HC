@@ -35,6 +35,7 @@ tags:
     - source code
     - premium software
     - premiumsoftware
+    - featuredsoftware
 faq:
     - q: "What is YouTube Autopilot, and what problem does it solve?"
       a: "YouTube Autopilot is source code that turns your product list into YouTube Shorts automatically. You prepare your list once, and the script creates the video for you, one by one, every 2 days. Making 1 Short takes time. Making 100 Shorts takes forever. This system removes the recording, editing, and uploading work for product Shorts."

@@ -6,7 +6,7 @@ image_raw: https://public-files.gumroad.com/tbenpmbgr651d2yaoyc9592k1x48
 download: https://creativitaz.gumroad.com/l/bandit
 price: Free
 price_cents: 0
-sales: 35
+sales: 37
 tags:
  - themes
  - template
@@ -16,7 +16,7 @@ tags:
  - web design
  - web development
 layout: template-detil.cax
-date: 2026-12-12
+date: 2026-12-25
 updated: 
 ---
 

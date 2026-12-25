@@ -6,7 +6,7 @@ image_raw: https://public-files.gumroad.com/0ih739muz9as34xccx3dal3ig8si
 download: https://creativitaz.gumroad.com/l/wordpressclean
 price: Free
 price_cents: 0
-sales: 22
+sales: 23
 tags:
  - themes
  - template
@@ -16,7 +16,7 @@ tags:
  - website template
  - web design
 layout: template-detil.cax
-date: 2026-12-12
+date: 2026-12-25
 updated: 
 ---
 

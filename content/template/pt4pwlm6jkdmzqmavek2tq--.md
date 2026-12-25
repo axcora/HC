@@ -6,7 +6,7 @@ image_raw: https://public-files.gumroad.com/hgi420ddy715bqjnd19ozszmlnk6
 download: https://creativitaz.gumroad.com/l/wwrqzl
 price: Free
 price_cents: 0
-sales: 44
+sales: 46
 tags:
  - themes
  - template
@@ -16,7 +16,7 @@ tags:
  - web design
  - web development
 layout: template-detil.cax
-date: 2026-12-12
+date: 2026-12-25
 updated: 
 ---
 

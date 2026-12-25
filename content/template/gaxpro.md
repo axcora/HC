@@ -16,7 +16,7 @@ tags:
  - website template
  - go themes
 layout: template-detil.cax
-date: 2026-12-12
+date: 2026-12-25
 updated: 
 ---
 

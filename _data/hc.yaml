@@ -1,5 +1,5 @@
 title: "HockeyComputindo"
-description: "Premium themes for docs, SaaS and blogs. Astro, Starlight, Docusaurus, Eleventy, Blazor, Eleventy 11TY,Jekyll - built for 90+ Lighthouse and search."
+description: "Premium themes for docs, SaaS and blogs, plus autopilot software and AI automation. Astro, Starlight, Docusaurus, Eleventy 11ty, Blazor, Jekyll - built for 90+ Lighthouse and search."
 image: "/favicon.webp"
 logo: "/favicon.webp"
 thumb: "https://www.hockeycomputindo.com/favicon.webp"
@@ -52,10 +52,10 @@ hunter:
   url_t: /premium/
 
 hero: 
-  title: "Premium"
-  title2: "Themes"
-  description: "Documentation, SaaS and blog themes - Astro, Starlight, Docusaurus, Blazor, Jekyll."
-  text: "Curated collection for docs, SaaS and blogs. Each theme built for 90+ Lighthouse, native SEO, pure HTML/CSS/JS, no subscription. One purchase, lifetime ownership."
+  title: "Premium Themes"
+  title2: "& Software"
+  description: "Documentation, SaaS and blog themes, plus autopilot software - Astro, Starlight, Docusaurus, Blazor, Jekyll."
+  text: "Curated themes for docs, SaaS and blogs, and autopilot tools that post for you. Built for 90+ Lighthouse, native SEO, pure HTML/CSS/JS, no subscription. One purchase, lifetime ownership."
   list: 
     - title: "Curated"
       info: "SELECTION"
@@ -75,77 +75,74 @@ themes:
     text: "View Premium Collection"
     url: "/premium/"
 
+software:
+  title: "Software & Automation"
+  description: "Autopilot tools that run themselves."
+  button:
+    text: "All Software"
+    url: "/software/"
+
 services:
   title: "Custom Web Architecture"
-  description: "Headless commerce, booking systems, static site generators, and AI automation — engineered for speed, SEO, and full ownership. No subscriptions, no lock-in."
-  info: "Commerce, booking, SSG, AI — built to own, not rent."
+  description: "Custom websites, Jamstack, POS, booking systems, headless CMS, and AI automation - engineered for speed, SEO, and full ownership. No subscriptions, no lock-in."
+  info: "Websites, POS, booking, CMS, AI - built to own, not rent."
   list:
-    - title: "Rank-Ready Premium Website — Forensic SEO, 100 PageSpeed"
-      info: "Web Presence"
-      description: "Your competitors rank, you don't. Get a premium website with forensic SEO architecture — semantic HTML, canonical tags, Open Graph, JSON-LD, sitemap — crafted to rank and convert. 100 PageSpeed score from day one. No monthly fees, no rented platform."
-      button:
-        text: "Order Now"
-        url: "https://www.fiverr.com/creativitas/create-your-custom-website-and-app"
-    - title: "Free-Hosting JAMstack Migration — Jekyll, Astro, 11ty"
-      info: "Static Site Generator"
-      description: "Still paying monthly for a static website? Migrate from WordPress to high-performance JAMstack — 90+ PageSpeed, $0 hosting bill, content stays in your Git repo. Fast, secure, and fully yours."
-      button:
-        text: "Order Now"
-        url: "https://www.fiverr.com/creativitas/design-your-modern-website-using-jekyll"
-    - title: "Lightweight Flat-File CMS — No WordPress Bloat"
-      info: "Web Presence"
-      description: "WordPress slow and vulnerable? Get a custom flat-file CMS with MySQL or SQLite — fast, secure, and 100% yours. No plugin updates, no security patches, no bloat. Just performance."
-      button:
-        text: "Order Now"
-        url: "https://www.fiverr.com/creativitas/design-a-website-blog-with-our-cool-template-flat-file-cms"
-    - title: "Headless Next.js & Gatsby — 90+ Lighthouse, Edge-Ready"
-      info: "Headless Architecture"
-      description: "Need scale and speed? Headless Next.js and Gatsby builds with 90+ Lighthouse scores, edge-ready deployment, and 100% source ownership. No lock-in, no performance ceiling, built to own."
-      button:
-        text: "Order Now"
-        url: "https://www.fiverr.com/creativitas/create-your-website-with-new-technology"
-    - title: "Documentation OS — Docusaurus, Starlight, Nextra"
-      info: "Web Presence"
-      description: "Docs broken, slow, unsearchable? Build a documentation OS with Docusaurus, Starlight, or Nextra — a sovereign knowledge base that scales with you and stays searchable forever."
-      button:
-        text: "Order Now"
-        url: "https://www.fiverr.com/creativitas/design-modern-documentation-website-astro-js-stalight"
-    - title: "Zero-Oversell Commerce — FoxyCart + Supabase POS"
-      info: "Headless Architecture"
-      description: "Overselling kills trust. Unified POS and online shop with FoxyCart checkout and Supabase backend — guaranteed zero oversell, enterprise inventory without the bloat."
-      button:
-        text: "Order Now"
-        url: "https://www.fiverr.com/creativitas/design-modern-headless-online-shop-ecommerce-website"
-    - title: "Payment-Freedom Booking System — Decoupled Automation"
-      info: "Headless Architecture"
-      description: "Payment provider locking your booking flow? Decouple it. Own your flow, not rent it — separated logic, provider-agnostic, automation-first, zero commission."
-      button:
-        text: "Order Now"
-        url: "https://www.fiverr.com/creativitas/create-your-website-with-cms"
-    - title: "Forensic Self-Hosted AI — Vision, Finance, Autoblog"
+    - title: "AI Website - Autoblog & RAG Chatbot"
       info: "AI Automation"
-      description: "Stop giving your data to the cloud. SAEDI Vision runs on your own infrastructure — forensic audit trail, vision intelligence, finance automation, 100% auditable. Own your pipeline and your data."
-      button:
-        text: "Order Now"
-        url: "https://www.fiverr.com/creativitas/ai-automation-finance-vision-saedi-autoblog-own-100"
-    - title: "Python-First SSG — No Ruby, No Node Headache"
-      info: "Static Site Generator"
-      description: "Sick of gem and npm conflicts? Pycora is Python-native — own your pipeline, no dependency hell, no Jekyll, no Astro. Just a clean Python build."
-      button:
-        text: "Order Now"
-        url: "https://www.fiverr.com/creativitas/design-your-website-with-phyton-django"
-    - title: "Git-Based CMS Bridge — Decap, Sveltia, Tina"
-      info: "Headless Architecture"
-      description: "Decap, Sveltia, Tina. You own the content, the repo, and the workflow. Visual editing on top of Git source truth — no database, no lock-in."
-      button:
-        text: "Order Now"
-        url: "https://www.fiverr.com/creativitas/convert-your-figma-and-ui-design-to-flatfile-cms-or-ssg"
-    - title: "Own 100% .NET Engine — 12ms Build, No Lock-In"
-      info: "Static Site Generator"
-      description: "Slow builds and rented platforms? DAX .NET 8 static builder — 12ms compile, zero bloat, single binary, immutable infrastructure you control forever. Own the source, not the subscription."
+      image: "jamstack-cms/design-your-website-with-progresive-web-application_aechjx.jpg"
+      description: "AI autoblog publishes SEO articles from your own products and services. RAG chat answers visitors from your collection only, never off-topic. You own 100% code, repo, and data."
       button:
         text: "Order Now"
         url: "https://www.fiverr.com/creativitas/design-your-website-with-progresive-web-application"
+    - title: "AI Automation - Finance & Business Workflows"
+      info: "AI Automation"
+      image: "jamstack-cms/ai-automation-finance-vision-saedi-autoblog-own-100_h7pyvi.jpg"
+      description: "Finance vision turns invoices and receipts into ledger, risk index, and cashflow. Autoblog turns your content into an owned traffic asset. One-time build, no monthly rent."
+      button:
+        text: "Order Now"
+        url: "https://www.fiverr.com/creativitas/ai-automation-finance-vision-saedi-autoblog-own-100"
+    - title: "Premium Custom Website & App - Built to Rank on Google"
+      info: "Web Presence"
+      image: "jamstack-cms/create-your-custom-website-and-app_mtna7t.jpg"
+      description: "Custom websites and web apps with clean code, real SEO, and full ownership. Full repo on your GitHub, deployment on Vercel, Netlify, or Cloudflare. Systems, not static mockups."
+      button:
+        text: "Order Now"
+        url: "https://www.fiverr.com/creativitas/create-your-custom-website-and-app"
+    - title: "Fast Jamstack Website - 11ty, Astro & Jekyll"
+      info: "Static Site Generator"
+      image: "jamstack-cms/design-your-modern-website-using-jekyll_vam4ou.jpg"
+      description: "High-performance Jamstack architecture with 90+ PageSpeed, Core Web Vitals, and superior SEO. Headless CMS with Decap, Tina, or Sveltia. Full source code on your GitHub."
+      button:
+        text: "Order Now"
+        url: "https://www.fiverr.com/creativitas/design-your-modern-website-using-jekyll"
+    - title: "High-Performance Next.js & Gatsby - Headless CMS"
+      info: "Headless Architecture"
+      image: "jamstack-cms/create-your-website-with-new-technology_rfu2fb.jpg"
+      description: "Next.js and Gatsby websites with Tina, Decap, or Sveltia headless CMS. Hybrid rendering, edge deployment, and static output for speed and security."
+      button:
+        text: "Order Now"
+        url: "https://www.fiverr.com/creativitas/create-your-website-with-new-technology"
+    - title: "Custom POS, Inventory & Online Store System"
+      info: "Headless Architecture"
+      image: "jamstack-cms/design-modern-headless-online-shop-ecommerce-website_ofhsjo.jpg"
+      description: "POS, anti-loss inventory, and online store in one system you own 100%. Every sale auto-deducts stock, online and offline. No Shopify fees, no rent, no lock-in."
+      button:
+        text: "Order Now"
+        url: "https://www.fiverr.com/creativitas/design-modern-headless-online-shop-ecommerce-website"
+    - title: "Booking System - Headless CMS & Payment"
+      info: "Headless Architecture"
+      image: "jamstack-cms/create-your-website-with-cms_kwqpgs.jpg"
+      description: "Headless booking system for rent-a-car, hotels, villas, and luxury rentals. Payment, PMS, Sheets, and automation integrated. Own 100% forever, zero commission."
+      button:
+        text: "Order Now"
+        url: "https://www.fiverr.com/creativitas/create-your-website-with-cms"
+    - title: "Headless CMS Setup - Decap, Sveltia & Tina"
+      image: "jamstack-cms/scrnli_7OtT6uMse2twB5_wxd4ey.png"
+      info: "Headless Architecture"
+      description: "Headless CMS for Jekyll, Astro, Gatsby, Eleventy, Next.js, Angular, Svelte, and Docusaurus. Git-based editing, no database, no monthly fees, instant CDN deploy."
+      button:
+        text: "Order Now"
+        url: "https://www.fiverr.com/creativitas/convert-your-figma-and-ui-design-to-flatfile-cms-or-ssg"
 
 footer:
   section1: 
@@ -168,7 +165,7 @@ footer:
       text: "Services"
       url: "/services/"
   section2: 
-    mono: "Trusted Theme Shop - High-Conversion SEO Article - Fully Online"
+    mono: "Trusted Theme & Software Shop - High-Conversion SEO Article - Fully Online"
     get_fiverr: "⭐ 5.0 on Fiverr (73 reviews) • Top Rated Seller"
     get_fiverr_url: "https://fiverr.com/creativitas/"
     get_gumroad: "⭐ 4.8 / 5 from 24 verified reviews on Gumroad"
@@ -194,7 +191,7 @@ footer:
       - button: "Lighthouse 90+"
       - button: "One-Time"
       - button: "Multi Stack"
-  copyrigths: "2026 HockeyComputindo - Multi Stack Themes"
+  copyrigths: "2026 HockeyComputindo - Multi Stack Themes & Software"
   copyrigths2: "Trusted - Fast - One-Time - Global Delivery"
 
 widget:

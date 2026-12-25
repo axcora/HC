@@ -6,7 +6,7 @@ image_raw: https://public-files.gumroad.com/a13maquruqla6wv7q0xvtgv6soa3
 download: https://creativitaz.gumroad.com/l/bl-space
 price: Free
 price_cents: 0
-sales: 4
+sales: 5
 tags:
  - themes
  - template
@@ -16,7 +16,7 @@ tags:
  - website template
  - web design
 layout: template-detil.cax
-date: 2026-12-12
+date: 2026-12-25
 updated: 
 ---
 

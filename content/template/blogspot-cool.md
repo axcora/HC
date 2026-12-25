@@ -6,7 +6,7 @@ image_raw: https://public-files.gumroad.com/1o38dq06uzafsfi95x7pt0n37ijz
 download: https://creativitaz.gumroad.com/l/blogspot-cool
 price: Free
 price_cents: 0
-sales: 18
+sales: 19
 tags:
  - themes
  - template
@@ -16,7 +16,7 @@ tags:
  - blogspot
  - blogspot template
 layout: template-detil.cax
-date: 2026-12-12
+date: 2026-12-25
 updated: 
 ---
 

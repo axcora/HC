@@ -6,7 +6,7 @@ image_raw: https://public-files.gumroad.com/txmwzsbi7gv5mjnwqmxt80vt1w6m
 download: https://creativitaz.gumroad.com/l/codeiginter-landingpage
 price: Free
 price_cents: 0
-sales: 4
+sales: 5
 tags:
  - themes
  - template
@@ -16,7 +16,7 @@ tags:
  - web development
  - code igniter
 layout: template-detil.cax
-date: 2026-12-12
+date: 2026-12-25
 updated: 
 ---
 
