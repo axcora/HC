@@ -7,6 +7,7 @@
     {% for svc in hc.services.list | limit(3) %}
     <a class="svc" href="{{ svc.button.url }}" target="_blank">
       <small>{{ svc.info }}</small>
+      <img src="https://res.cloudinary.com/hockeycorp/image/upload/w_500/q_auto:low/f_avif/v1699871939/website%20design/{{ svc.image }}" width="100%" height="100%" alt="{{ svc.title }}" loading="lazy" class="coveris">
       <h3>{{ svc.title }}</h3>
       <p>{{ svc.description }}</p>
       <span class="btn btn-paper">{{ svc.button.text }} -></span>

@@ -86,6 +86,7 @@ code{background:#000;color:#fff;padding:2px 6px;border-radius:4px}
 </div></section>
 <div id="toast" style="position:fixed;bottom:20px;left:10px;right:10px;background:#000;color:#fff;padding:14px;border-radius:10px;display:none;z-index:9999;border:1px solid #fff;text-align:center"></div>
 {% include widget/featured.cax %}
+{% include widget/soft.cax %}
 {% include widget/services.cax %}
 <script>
 document.querySelectorAll('#tabs button').forEach(b=>{b.addEventListener('click',()=>{document.querySelectorAll('#tabs button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelector('.panel[data-panel="'+b.dataset.tab+'"]')?.classList.add('active')})});

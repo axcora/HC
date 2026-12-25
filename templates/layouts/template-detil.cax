@@ -45,6 +45,7 @@ code{background:#000;color:#fff;padding:2px 6px;border-radius:4px}
 </p><a href="{{ download }}" class="btn btn-accent w-full mt-12" target="_blank" style="display:block;text-align:center;padding:14px;border-radius:8px">DOWNLOAD →</a><hr/><p class="mono">Need Custom?</p><h3 class="display">Hire via Fiverr Escrow</h3><p class="hint">72+ verified reviews, escrow protected.</p><a href="https://www.fiverr.com/creativitas/create-your-custom-website-and-app" target="_blank" class="btn w-full mt-12">ORDER CUSTOM →</a><hr/><p class="mono mt-6">Update Template</p><p class="mono">{% if prev_link %}<span class="btn btn-paper w-full mt-12">{{ prev_link }}</span>{% endif %}{% if next_link %}<span class="btn btn-paper w-full mt-12">{{ next_link }}</span>{% endif %}</p></div></div></div></section>
 <div id="toast" style="position:fixed;bottom:20px;left:10px;right:10px;background:#000;color:#fff;padding:14px;border-radius:10px;display:none;z-index:9999;text-align:center"></div>
 {% include widget/featured.cax %}
+{% include widget/soft.cax %}
 {% include widget/services.cax %}
 <script>
 document.querySelectorAll('#tabs button').forEach(b=>{b.addEventListener('click',()=>{document.querySelectorAll('#tabs button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelector('.panel[data-panel="'+b.dataset.tab+'"]')?.classList.add('active')})});
