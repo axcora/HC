@@ -1,10 +1,10 @@
-# Hockey Computindo — Full Premium Theme Catalog
+# Hockey Computindo — Full Premium Theme and Autopilot Software Catalog
 
 > Premium themes for Astro, Starlight, Docusaurus, Next.js, React, Angular, Nuxt, SvelteKit, Gatsby, Blazor, Bludit, Eleventy, Jekyll, Python, and .NET. Also the maker of 10 open-source SSG engines: AX, CAX (C), DAX (.NET), GAX (Go), PYCORA (Python), LUAX (Lua), BAX (Bash), ONTA (Perl), Markdownuts (PHP), and Axcora Framework. Ownership, not rental: one-time purchase, full source code, 90+ Lighthouse, SEO structure included.
 
-Hockey Computindo is a theme shop and web architecture studio. We sell curated, hand-built static site themes that you own 100%. No subscriptions. No bloat: one CSS file, one JS file, no heavy dependencies. We also build custom web systems (headless commerce, booking, SSG, AI automation) via Fiverr escrow.
+Hockey Computindo is a theme and software shop and web architecture studio. We sell curated, hand-built static site themes and premium autopilot software for YouTube, Bluesky, and Facebook that you own 100%. Our autopilot scripts turn one JSON product collection into automatic video posts and text posts every 2 days via GitHub Actions, with dynamic unique AI content locked to your own data, duplicate prevention, and dry run mode. Source code only, one-time purchase, no subscriptions, no posting service. Themes stay no bloat: one CSS file, one JS file, no heavy dependencies. We also build custom web systems (headless commerce, booking, SSG, AI automation) via Fiverr escrow.
 
-Last updated: November 2, 2026.
+Last updated: December 31, 2026.
 
 ## Nocturne — Premium Docusaurus Template
 
@@ -125,6 +125,30 @@ Flat-file CMS, PHP, Markdown, modern design UI. Premium Markdown website theme b
 ## Piconic Pro — PHP Mobile Web App UI
 
 Flat-file CMS, PHP, mobile UI, Markdown. Premium flat-file CMS template built in PHP with a mobile web app UI design. Runs on any PHP hosting including cPanel, Plesk, and similar control panels. No database, no Node.js, no build step. Installation supports main domain, subdomain, and subdirectory setups. Site configuration via config/_config.yml; design configuration via content/_meta.md; content management through Markdown files in the content folder; media stored in the assets folder. Auto SEO injection included. Full source code, documentation ready, one-time purchase, own 100% source. $59 one-time. Demo: https://www.youtube.com/watch?v=FeqTiQHiDw0 — Download: https://creativitaz.gumroad.com/l/piconic-pro
+
+## Autopilot Software
+
+Premium marketing autopilot software by Hockey Computindo. Source code only, own 100%, one-time purchase, no subscription. Each autopilot turns one JSON product collection into automatic posts or videos every 2 days on GitHub Actions, with dynamic unique AI content locked to your own data (RAG, no invented features, prices, or links), duplicate prevention, dry run / test mode, and live mode. This is not a posting service: you run it on your own GitHub, your own account, and your own API keys. Catalog: https://www.hockeycomputindo.com/software/autopilot/
+
+## YouTube Autopilot — Autopilot Script for YouTube Shorts, Source Code
+
+YouTube Autopilot turns your product list into YouTube Shorts automatically every 2 days. Comparison or single review, voice narration, presenter image, product image, duplicate prevention. Source code only, own 100%, one-time purchase $149. Features: YouTube Shorts Autopilot, Comparison Mode, Single Review Mode, Voice Narration, Presenter Image, Product Image, Vertical 540x960 Video, Runs Every 2 Days, Duplicate Prevention, Test Mode Unlisted, Live Mode Public, 1 Collection Up To 500 Items, JSON-Driven Content, Zero Hardcode, Own 100% Source, No Subscription. Runs every 2 days via GitHub Actions in a private repo. One JSON collection file drives the content; one config file controls business name, website, niche, and data file. Duplicate prevention blocks repeat items. Source code only, own 100%, $149 one-time, no subscription. Page: https://www.hockeycomputindo.com/software/autopilot/youtube/ — Download: https://creativitaz.gumroad.com/l/youtube-auto-scripts
+
+## Bluesky Autopilot — Autopilot Script for Bluesky Video Posts, Source Code
+
+Bluesky Autopilot turns your product list into Bluesky video posts automatically every 2 days. Comparison or single review, voice narration, presenter image, product image, duplicate prevention. Source code only, own 100%, one-time purchase $129. Features: Bluesky Video Autopilot, Comparison Mode, Single Review Mode, RAG Locked No Hallucination, Smart Pair Picker, AI Script + Fallback, Voice Narration, Presenter Image, Product Image, Vertical 540x960 Video, Runs Every 2 Days, Duplicate Prevention, Dry Run Mode, Live Mode 1 Post, 1 Collection Up To 500 Items, JSON-Driven Content, Zero Hardcode, Own 100% Source, No Subscription. Runs every 2 days via GitHub Actions in a private repo. One JSON collection file drives the content; one config file controls business name, website, niche, and data file. Duplicate prevention blocks repeat items. Source code only, own 100%, $129 one-time, no subscription. Page: https://www.hockeycomputindo.com/software/autopilot/bluesky/ — Download: https://creativitaz.gumroad.com/l/bluesky-auto-scripts
+
+## FB Post Autopilot — Autopilot Script for FB Posts, Source Code
+
+FB Post Autopilot turns your product list into FB posts automatically every 2 days. Image + post, 1 main product + Premium pick, AI caption, hashtags, duplicate prevention. No video. Source code only, own 100%, one-time purchase $89. Features: FB Post Autopilot, Image + Post, No Video, 1 Main Product, Premium Pick, RAG Locked No Hallucination, AI Caption + Hashtags, Auto Text + Links, Runs Every 2 Days, Duplicate Prevention, Dry Run Mode, Live Mode 1 Post, 1 Collection File, JSON-Driven Content, Zero Hardcode, Own 100% Source, No Subscription. Runs every 2 days via GitHub Actions in a private repo. One JSON collection file drives the content; one config file controls business name, website, niche, and data file. Duplicate prevention blocks repeat items. Source code only, own 100%, $89 one-time, no subscription. Page: https://www.hockeycomputindo.com/software/autopilot/facebook-post/ — Download: https://creativitaz.gumroad.com/l/facebook-post-autopilot
+
+## FB Video Autopilot — Autopilot Script for FB Video Posts, Source Code
+
+FB Video Autopilot turns your product list into FB video posts automatically every 2 days. Comparison Free vs Premium, voice narration, presenter image, product image, duplicate prevention. Source code only, own 100%, one-time purchase $129. Features: FB Video Autopilot, Comparison Mode, Free vs Premium, RAG Locked No Hallucination, Smart Pair Picker, AI Script + Fallback, Voice Narration, Presenter Image, Product Image, Vertical 540x960 Video, Runs Every 2 Days, Duplicate Prevention, Dry Run Mode, Live Mode 1 Post, 1 Collection File, JSON-Driven Content, Zero Hardcode, Own 100% Source, No Subscription. Runs every 2 days via GitHub Actions in a private repo. One JSON collection file drives the content; one config file controls business name, website, niche, and data file. Duplicate prevention blocks repeat items. Source code only, own 100%, $129 one-time, no subscription. Page: https://www.hockeycomputindo.com/software/autopilot/facebook-video/ — Download: https://creativitaz.gumroad.com/l/facebook-video-auto-scripts
+
+## FB Autopilot Bundle — Video + Post Autopilot Scripts, Source Code
+
+FB Autopilot Bundle automates your FB Page with 2 autopilots in 1 checkout. FB Video Autopilot $129 value + FB Auto Post $89 value, save $39. Video post and text + link post every 2 days. Source code only, own 100%, one-time purchase $179. Features: FB Autopilot Bundle, 2 Products 1 Checkout, FB Video Autopilot Included, FB Auto Post Included, Save $39, Video Post Every 2 Days, Text + Link Post Every 2 Days, Comparison Free vs Premium, 1 Main Product + Premium Pick, Voice + Presenter + Product Image, AI Caption + Hashtags, GitHub Actions Automation, Private Repo Setup Guide, Lifetime Updates, Own 100% Source, No Subscription. Runs every 2 days via GitHub Actions in a private repo. One JSON collection file drives the content; one config file controls business name, website, niche, and data file. Duplicate prevention blocks repeat items. Source code only, own 100%, $179 one-time, no subscription. Page: https://www.hockeycomputindo.com/software/autopilot/facebook-post-video-autopilot/ — Download: https://creativitaz.gumroad.com/l/facebook-autopilot-bundle
 
 ## Free Themes
 
@@ -253,6 +277,8 @@ All-in-one SSG and CSS framework built in C. Components with auto minify. Free a
 ## Links
 
 - All premium themes: https://www.hockeycomputindo.com/premium/
+- All software: https://www.hockeycomputindo.com/software/
+- Autopilot software: https://www.hockeycomputindo.com/software/autopilot/
 - All themes: https://www.hockeycomputindo.com/themes/
 - Free themes: https://www.hockeycomputindo.com/free/
 - Gumroad template feed: https://www.hockeycomputindo.com/template/

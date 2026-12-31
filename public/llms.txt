@@ -1,16 +1,25 @@
 # Hockey Computindo
 
-> Premium themes for Astro, Starlight, Docusaurus, Next.js, React, Angular, Nuxt, SvelteKit, Gatsby, Blazor, Bludit, Eleventy, Jekyll, Python, and .NET. Also the maker of 10 open-source SSG engines: AX, CAX (C), DAX (.NET), GAX (Go), PYCORA (Python), LUAX (Lua), BAX (Bash), ONTA (Perl), Markdownuts (PHP), and Axcora Framework. Ownership, not rental: one-time purchase, full source code, 90+ Lighthouse, SEO structure included.
+> Premium themes for Astro, Starlight, Docusaurus, Next.js, React, Angular, Nuxt, SvelteKit, Gatsby, Blazor, Bludit, Eleventy, Jekyll, Python, and .NET. Also the maker of 10 open-source SSG engines: AX, CAX (C), DAX (.NET), GAX (Go), PYCORA (Python), LUAX (Lua), BAX (Bash), ONTA (Perl), Markdownuts (PHP), and Axcora Framework. Also premium autopilot software for YouTube, Bluesky, and Facebook: auto video and auto post scripts, source code, one-time purchase. Ownership, not rental: one-time purchase, full source code, 90+ Lighthouse, SEO structure included.
 
-Hockey Computindo is a theme shop and web architecture studio. We sell curated, hand-built static site themes that you own 100%. No subscriptions. No bloat: one CSS file, one JS file, no heavy dependencies. We also build custom web systems (headless commerce, booking, SSG, AI automation) via Fiverr escrow.
+Hockey Computindo is a theme and autopilot software shop and web architecture studio. We sell curated, hand-built static site themes and premium autopilot software for YouTube, Bluesky, and Facebook that you own 100%. Our autopilot scripts turn one JSON product collection into automatic video posts and text posts every 2 days via GitHub Actions, with dynamic unique AI content locked to your own data, duplicate prevention, and dry run mode. Source code only, one-time purchase, no subscriptions, no posting service. Themes stay no bloat: one CSS file, one JS file, no heavy dependencies. We also build custom web systems (headless commerce, booking, SSG, AI automation) via Fiverr escrow.
 
-Last updated: December 2, 2026.
+Last updated: December 31, 2026.
 
 ## Themes
 
 - [All Themes](https://www.hockeycomputindo.com/themes/): Browse the full catalog of free and premium themes.
 - [Premium Themes](https://www.hockeycomputindo.com/premium/): All premium themes with lifetime ownership, full source code, one-time purchase.
 - [Free Themes](https://www.hockeycomputindo.com/free/): Free themes to download and try.
+
+## Autopilot Software
+
+- [Autopilot Software](https://www.hockeycomputindo.com/software/autopilot/): Premium marketing autopilot download. YouTube Autopilot, Bluesky Autopilot, FB Autopilot. Auto post, auto video, dynamic unique content, anti duplicate, GitHub Actions, own 100% source, one-time purchase, no subscription.
+- [YouTube Autopilot — Autopilot Script for YouTube Shorts, Source Code](https://www.hockeycomputindo.com/software/autopilot/youtube/): YouTube Autopilot turns your product list into YouTube Shorts automatically every 2 days. Comparison or single review, voice narration, presenter image, product image, duplicate prevention. Source code only, own 100%, one-time purchase $149. Download: https://creativitaz.gumroad.com/l/youtube-auto-scripts
+- [Bluesky Autopilot — Autopilot Script for Bluesky Video Posts, Source Code](https://www.hockeycomputindo.com/software/autopilot/bluesky/): Bluesky Autopilot turns your product list into Bluesky video posts automatically every 2 days. Comparison or single review, voice narration, presenter image, product image, duplicate prevention. Source code only, own 100%, one-time purchase $129. Download: https://creativitaz.gumroad.com/l/bluesky-auto-scripts
+- [FB Post Autopilot — Autopilot Script for FB Posts, Source Code](https://www.hockeycomputindo.com/software/autopilot/facebook-post/): FB Post Autopilot turns your product list into FB posts automatically every 2 days. Image + post, 1 main product + Premium pick, AI caption, hashtags, duplicate prevention. No video. Source code only, own 100%, one-time purchase $89. Download: https://creativitaz.gumroad.com/l/facebook-post-autopilot
+- [FB Video Autopilot — Autopilot Script for FB Video Posts, Source Code](https://www.hockeycomputindo.com/software/autopilot/facebook-video/): FB Video Autopilot turns your product list into FB video posts automatically every 2 days. Comparison Free vs Premium, voice narration, presenter image, product image, duplicate prevention. Source code only, own 100%, one-time purchase $129. Download: https://creativitaz.gumroad.com/l/facebook-video-auto-scripts
+- [FB Autopilot Bundle — Video + Post Autopilot Scripts, Source Code](https://www.hockeycomputindo.com/software/autopilot/facebook-post-video-autopilot/): FB Autopilot Bundle automates your FB Page with 2 autopilots in 1 checkout. FB Video Autopilot $129 value + FB Auto Post $89 value, save $39. Video post and text + link post every 2 days. Source code only, own 100%, one-time purchase $179. Download: https://creativitaz.gumroad.com/l/facebook-autopilot-bundle
 
 ## Premium Themes
 
